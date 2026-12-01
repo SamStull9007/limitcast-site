@@ -1,8 +1,9 @@
-// Rebuilds the post list and Blog structured data in blog/index.html, and the blog entries in sitemap.xml, from blog/*/index.html.
+// Syncs the reading-page shell, blog index, and sitemap from the homepage and blog articles.
 // Run after adding or editing a post. `--check` writes nothing and exits 1 if they are stale.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { siteShell } from "./site-shell.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const site = "https://limitcast.dev";
@@ -126,7 +127,24 @@ map = swap(
 	"sitemap.xml",
 );
 
-const outputs = { "blog/index.html": index, "sitemap.xml": map };
+const shell = siteShell(readFileSync(join(root, "index.html"), "utf8"));
+const outputs = {
+	"blog/index.html": shell(index, "blog-index", "/blog/", "page"),
+	"sitemap.xml": map,
+};
+for (const [file, type, current, state] of [
+	["guide/index.html", "guide-page", "/guide/", "page"],
+	["sam-stull/index.html", "author-page"],
+	...posts.map(({ slug }) => [
+		`blog/${slug}/index.html`,
+		"article-page",
+		"/blog/",
+		"true",
+	]),
+]) {
+	const source = readFileSync(join(root, file), "utf8");
+	outputs[file] = shell(source, type, current, state);
+}
 const stale = Object.entries(outputs).filter(
 	([f, text]) => readFileSync(join(root, f), "utf8") !== text,
 );

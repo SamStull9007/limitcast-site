@@ -23,3 +23,20 @@ function openLinkedFeature() {
 
 openLinkedFeature();
 window.addEventListener("hashchange", openLinkedFeature);
+
+const demo = document.querySelector(".demo");
+if (demo) {
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const observer = new IntersectionObserver(
+		([entry]) => {
+			if (!entry.isIntersecting) return;
+			observer.disconnect();
+			if (!reducedMotion.matches && demo.paused && demo.currentTime === 0) {
+				// Native controls stay available if the browser declines autoplay.
+				demo.play().catch(() => {});
+			}
+		},
+		{ threshold: 0.5 },
+	);
+	observer.observe(demo);
+}

@@ -1,0 +1,319 @@
+.reading {
+	padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 7vw, 6rem);
+	font-size: 1.0625rem;
+	overflow-wrap: anywhere;
+}
+.article-page,
+.author-page {
+	max-width: 48rem;
+}
+.guide-page {
+	max-width: 55rem;
+}
+.blog-index {
+	max-width: 61rem;
+}
+.reading h1 {
+	font-size: clamp(2rem, 4.5vw, 3.25rem);
+	margin-bottom: 1rem;
+}
+.reading h2 {
+	font-size: clamp(1.42rem, 2.9vw, 2rem);
+	margin: 2.6rem 0 0.7rem;
+}
+.reading h3 {
+	font-family: var(--mono);
+	letter-spacing: -0.02em;
+}
+.reading p {
+	max-width: 70ch;
+	margin: 0 0 1rem;
+}
+.reading .lede {
+	font-size: clamp(1.1rem, 1.7vw, 1.25rem);
+	color: var(--muted);
+	margin-bottom: 1.65rem;
+}
+.reading :where(ul, ol) {
+	padding-inline-start: 1.4rem;
+	margin-block: 0.55rem 1.25rem;
+}
+.reading li + li {
+	margin-top: 0.4rem;
+}
+.reading li p:last-child {
+	margin-bottom: 0;
+}
+.reading pre {
+	margin-block: 1rem 1.4rem;
+	overflow-wrap: normal;
+	tab-size: 4;
+}
+.reading :not(pre) > code {
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	background: var(--terminal);
+	padding: 0.06em 0.22em;
+}
+.reading img {
+	max-width: 100%;
+	height: auto;
+}
+.reading hr {
+	border: 0;
+	border-top: 1px solid var(--line);
+	margin-block: 2rem;
+}
+.reading .byline,
+.reading .sample-note {
+	color: var(--muted);
+	font-size: 0.94rem;
+}
+.reading .byline {
+	margin-bottom: 1.6rem;
+	padding-bottom: 1.25rem;
+	border-bottom: 1px solid var(--line);
+}
+.reading .answer,
+.reading .cta {
+	max-width: none;
+	padding: 1.2rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--panel);
+}
+.reading .answer {
+	margin-block: 0 1.4rem;
+}
+.reading .cta {
+	margin-block-start: 2.5rem;
+}
+.reading .cta p:last-child {
+	margin-bottom: 0;
+}
+.reading .pro-note {
+	max-width: none;
+	padding: 0.75rem 1rem;
+	margin-block: 1rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	color: var(--muted);
+	font-size: 0.94rem;
+}
+.reading .table-wrap {
+	overflow-x: auto;
+	margin-block: 1rem 1.5rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+.reading table {
+	width: 100%;
+	min-width: 32rem;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+	font-variant-numeric: tabular-nums;
+}
+.reading :where(th, td) {
+	text-align: left;
+	vertical-align: top;
+	padding: 0.7rem 0.8rem;
+	border-bottom: 1px solid var(--line);
+}
+.reading th {
+	color: var(--text);
+	background: var(--panel);
+}
+.reading tbody tr:last-child td {
+	border-bottom: 0;
+}
+.reading .n {
+	text-align: right;
+}
+.reading .dim {
+	color: var(--muted);
+}
+.reading .ok,
+.reading .yes {
+	color: var(--accent);
+}
+.reading .warn {
+	color: var(--warning);
+}
+
+.blog-index .posts,
+.author-page .links {
+	list-style: none;
+	padding: 0;
+}
+.blog-index .posts li {
+	display: grid;
+	grid-template-columns: 11rem minmax(0, 1fr);
+	align-items: start;
+	column-gap: 1.3rem;
+	row-gap: 0.5rem;
+	margin-top: 0;
+	padding: 1.25rem 0;
+	border-top: 1px solid var(--line);
+}
+.blog-index .posts li:last-child,
+.author-page .links li:last-child {
+	border-bottom: 1px solid var(--line);
+}
+.blog-index time {
+	grid-row: span 2;
+	padding-top: 0.28rem;
+	color: var(--muted);
+	font: 0.82rem / 1.5 var(--mono);
+}
+.blog-index .posts h2 {
+	margin: 0;
+	font-size: clamp(1.12rem, 2.8vw, 1.45rem);
+	line-height: 1.32;
+	letter-spacing: -0.025em;
+	text-wrap: pretty;
+}
+.blog-index .posts h2 a {
+	color: var(--text);
+	text-decoration: none;
+}
+.blog-index .posts h2 a:hover,
+.blog-index .posts h2 a:focus-visible {
+	color: var(--accent);
+	text-decoration: underline;
+}
+.blog-index .posts p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 1rem;
+}
+.author-page .links li {
+	margin: 0;
+	padding: 0.72rem 0;
+	border-top: 1px solid var(--line);
+}
+
+.guide-jumps {
+	margin-block: 1.55rem 2.15rem;
+	padding: 0.9rem 1.1rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--panel);
+}
+.guide-jumps ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem 1.3rem;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.guide-jumps ul li {
+	margin: 0;
+}
+.guide-jumps a {
+	display: inline-block;
+	padding-block: 0.25rem;
+}
+.guide-page .problem {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	margin-block: 1.4rem;
+}
+.guide-page .problem > div {
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--panel);
+	padding: 1rem;
+}
+.guide-page .problem p {
+	margin: 0.55rem 0 0;
+	color: var(--muted);
+}
+.guide-page .feature {
+	padding-block: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+.guide-page .feature-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem 0.8rem;
+	align-items: baseline;
+	margin-bottom: 0.85rem;
+}
+.guide-page .tier {
+	color: var(--accent);
+	font: 600 0.78rem / 1.4 var(--mono);
+}
+.guide-page .cmd {
+	color: var(--muted);
+	font: 0.85rem / 1.5 var(--mono);
+}
+.guide-page .sample:not(.cols) {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.guide-page .gain {
+	background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+	border-radius: var(--radius);
+	padding: 0.75rem 1rem;
+	margin-bottom: 0;
+}
+.guide-page .gain strong {
+	color: var(--accent);
+}
+
+.article-page .bar-label {
+	margin-block: 0.95rem 0.25rem;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+.article-page .bar {
+	display: flex;
+	min-height: 2rem;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+}
+.article-page .bar span {
+	display: grid;
+	place-items: center;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	font: 650 0.75rem / 1.35 var(--mono);
+}
+.article-page .new {
+	background: var(--accent);
+	color: var(--accent-ink);
+}
+.article-page .cached {
+	background: var(--line);
+	color: var(--text);
+}
+.article-page .legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem 1rem;
+	margin: 0.7rem 0 1.4rem;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+.article-page .legend i {
+	display: inline-block;
+	width: 0.75rem;
+	height: 0.75rem;
+	margin-right: 0.35rem;
+	border-radius: 5px;
+}
+
+@media (max-width: 620px) {
+	.blog-index .posts li,
+	.guide-page .problem {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.blog-index time {
+		grid-row: auto;
+		padding-top: 0;
+	}
+}

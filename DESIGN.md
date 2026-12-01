@@ -1,6 +1,6 @@
 ---
 name: Limitcast
-description: A dark terminal-inspired homepage for a local usage forecasting CLI.
+description: A dark terminal-inspired site for a local usage forecasting CLI.
 colors:
   primary: "#adf26b"
   primary-ink: "#15200d"
@@ -90,7 +90,7 @@ components:
 
 **Creative North Star: "Terminal forecast"**
 
-The homepage takes its visual language from a terminal forecast. Copy and commands sit beside structured output, with headings and numerical data in monospace and reading text in Geist.
+The site takes its visual language from a terminal forecast. Copy and commands sit beside structured output, with headings and numerical data in monospace and reading text in Geist.
 
 **Key Characteristics:**
 
@@ -122,7 +122,7 @@ The self-hosted JetBrains Mono drives display headings, feature titles, commands
 
 ## Layout
 
-The page caps its main wrapper at 78rem and uses fluid gutters. The hero stacks at 920px. At 570px the header puts its navigation on a second row, and feature examples and reference cards stack. Long reference tables and fixed-width output can scroll within their own containers.
+The page caps its main wrapper at 78rem and uses fluid gutters. The hero stacks at 920px. At 570px the header puts its navigation on a second row, and feature examples and reference cards stack. Long reference tables and fixed-width output can scroll within their own containers. Secondary pages share the site header and footer. Articles and the author page use a narrower reading column. The guide and blog index use wider columns for command samples and dated entries.
 
 ## Elevation & Depth
 

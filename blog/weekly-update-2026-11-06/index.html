@@ -53,172 +53,32 @@
 			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
 			crossorigin="anonymous"
 		></script>
-		<style>
-		:root {
-			--bg: #fbfaf7;
-			--fg: #1d1c1a;
-			--muted: #5f5c55;
-			--line: #e4e0d8;
-			--card: #ffffff;
-			--accent: #c2410c;
-			--cached: #a8a399;
-			--code-bg: #1d1c1a;
-			--code-fg: #f3efe6;
-		}
-		@media (prefers-color-scheme: dark) {
-			:root {
-				--bg: #141312;
-				--fg: #eeeae2;
-				--muted: #a8a399;
-				--line: #2c2a27;
-				--card: #1b1a18;
-				--accent: #f97316;
-				--cached: #5f5c55;
-				--code-bg: #0c0b0a;
-				--code-fg: #eeeae2;
-			}
-		}
-		* {
-			box-sizing: border-box;
-		}
-		body {
-			margin: 0;
-			background: var(--bg);
-			color: var(--fg);
-			font:
-				18px / 1.65 ui-sans-serif,
-				system-ui,
-				-apple-system,
-				"Segoe UI",
-				sans-serif;
-		}
-		main {
-			max-width: 720px;
-			margin: 0 auto;
-			padding: 0 16px 72px;
-		}
-		header {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			gap: 8px 16px;
-			flex-wrap: wrap;
-			padding: 20px 0;
-			font-size: 0.95rem;
-		}
-		header a {
-			color: var(--muted);
-			text-decoration: none;
-		}
-		header .logo {
-			color: var(--fg);
-			font-weight: 700;
-			letter-spacing: -0.02em;
-		}
-		h1 {
-			font-size: clamp(1.9rem, 5vw, 2.6rem);
-			line-height: 1.12;
-			letter-spacing: -0.03em;
-			margin: 40px 0 10px;
-			text-wrap: balance;
-		}
-		h2 {
-			font-size: 1.35rem;
-			letter-spacing: -0.02em;
-			margin: 44px 0 10px;
-			text-wrap: balance;
-		}
-		.byline {
-			color: var(--muted);
-			font-size: 0.95rem;
-			margin: 0 0 28px;
-		}
-		.answer {
-			padding: 16px 18px;
-			background: var(--card);
-			border: 1px solid var(--line);
-			border-radius: 12px;
-			font-size: 1.15rem;
-			margin: 24px 0;
-		}
-		a {
-			color: var(--accent);
-		}
-		code {
-			font-family: ui-monospace, Menlo, monospace;
-			font-size: 0.88em;
-		}
-		pre {
-			background: var(--code-bg);
-			color: var(--code-fg);
-			padding: 16px 18px;
-			border-radius: 10px;
-			overflow-x: auto;
-			font:
-				14px / 1.55 ui-monospace,
-				SFMono-Regular,
-				Menlo,
-				monospace;
-		}
-		.table-wrap {
-			overflow-x: auto;
-		}
-		table {
-			border-collapse: collapse;
-			width: 100%;
-			font-size: 0.95rem;
-			font-variant-numeric: tabular-nums;
-		}
-		th,
-		td {
-			text-align: left;
-			padding: 8px 10px;
-			border-bottom: 1px solid var(--line);
-		}
-		td.n,
-		th.n {
-			text-align: right;
-		}
-		figure {
-			margin: 28px 0;
-			padding: 18px;
-			background: var(--card);
-			border: 1px solid var(--line);
-			border-radius: 12px;
-		}
-		figcaption {
-			color: var(--muted);
-			font-size: 0.9rem;
-			margin-top: 12px;
-		}
-		.cta {
-			margin-top: 48px;
-			padding: 20px;
-			border: 1px solid var(--line);
-			border-radius: 12px;
-			background: var(--card);
-		}
-		.cta p {
-			margin: 0 0 10px;
-		}
-		footer {
-			margin-top: 48px;
-			color: var(--muted);
-			font-size: 0.9rem;
-		}
-		</style>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
 	</head>
 	<body>
-		<main>
-			<header>
-				<a class="logo" href="/">limitcast</a>
-				<nav>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
 					<a href="/#how">Features</a>
-					· <a href="/guide/">Guide</a> · <a href="/blog/">Blog</a> ·
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
 					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
 				</nav>
-			</header>
-
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
 			<article>
 				<h1>
 					Limitcast weekly update, 6 November: safer trimming and clearer
@@ -315,11 +175,27 @@
 					</p>
 				</div>
 			</article>
-
-			<footer>
-				limitcast is an independent tool and is not affiliated with Anthropic.
-				Questions or your own numbers: support@limitcast.dev
-			</footer>
 		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/blog/">Blog</a> ·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
 	</body>
 </html>

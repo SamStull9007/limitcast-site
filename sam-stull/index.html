@@ -72,107 +72,32 @@
 			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
 			crossorigin="anonymous"
 		></script>
-		<style>
-		:root {
-			--bg: #fbfaf7;
-			--fg: #1d1c1a;
-			--muted: #5f5c55;
-			--line: #e4e0d8;
-			--card: #ffffff;
-			--accent: #c2410c;
-		}
-		@media (prefers-color-scheme: dark) {
-			:root {
-				--bg: #141312;
-				--fg: #eeeae2;
-				--muted: #a8a399;
-				--line: #2c2a27;
-				--card: #1b1a18;
-				--accent: #f97316;
-			}
-		}
-		* {
-			box-sizing: border-box;
-		}
-		body {
-			margin: 0;
-			background: var(--bg);
-			color: var(--fg);
-			font:
-				18px / 1.65 ui-sans-serif,
-				system-ui,
-				-apple-system,
-				"Segoe UI",
-				sans-serif;
-		}
-		main {
-			max-width: 720px;
-			margin: 0 auto;
-			padding: 0 16px 72px;
-		}
-		header {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			gap: 8px 16px;
-			flex-wrap: wrap;
-			padding: 20px 0;
-			font-size: 0.95rem;
-		}
-		header a {
-			color: var(--muted);
-			text-decoration: none;
-		}
-		header a[aria-current="page"] {
-			color: var(--fg);
-			font-weight: 600;
-		}
-		header .logo {
-			color: var(--fg);
-			font-weight: 700;
-			letter-spacing: -0.02em;
-		}
-		h1 {
-			font-size: clamp(1.9rem, 5vw, 2.6rem);
-			line-height: 1.12;
-			letter-spacing: -0.03em;
-			margin: 40px 0 10px;
-			text-wrap: balance;
-		}
-		.lede {
-			color: var(--muted);
-			margin: 0 0 28px;
-		}
-		a {
-			color: var(--accent);
-		}
-		.links {
-			margin: 28px 0 0;
-			padding: 0;
-			list-style: none;
-		}
-		.links li {
-			padding: 12px 0;
-			border-top: 1px solid var(--line);
-		}
-		footer {
-			margin-top: 48px;
-			color: var(--muted);
-			font-size: 0.9rem;
-		}
-		</style>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
 	</head>
 	<body>
-		<main>
-			<header>
-				<a class="logo" href="/">limitcast</a>
-				<nav>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
 					<a href="/#how">Features</a>
-					· <a href="/guide/">Guide</a> · <a href="/blog/">Blog</a> ·
-					<a href="/sam-stull/" aria-current="page">Sam Stull</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
 				</nav>
-			</header>
-
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading author-page">
 			<h1>Sam Stull</h1>
 			<p class="lede">
 				Vice President of Sales, North America at Rillion. B2B SaaS, finance
@@ -241,11 +166,27 @@
 					<a href="mailto:support@limitcast.dev">support@limitcast.dev</a>
 				</li>
 			</ul>
-
-			<footer>
-				limitcast is an independent tool and is not affiliated with Anthropic or
-				OpenAI.
-			</footer>
 		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/blog/">Blog</a> ·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
 	</body>
 </html>

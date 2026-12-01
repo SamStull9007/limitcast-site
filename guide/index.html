@@ -35,284 +35,32 @@
 			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
 			crossorigin="anonymous"
 		></script>
-		<style>
-		body {
-			margin: 0;
-		}
-		/* Layout: one reading column; each feature is a ruled row with a tier tag and the command it runs. Palette and type follow limitcast.dev. */
-		:root {
-			--bg: #fbfaf7;
-			--fg: #1d1c1a;
-			--muted: #5f5c55;
-			--line: #e4e0d8;
-			--card: #ffffff;
-			--accent: #c2410c;
-			--accent-soft: #fbe9df;
-			--code-bg: #1d1c1a;
-			--code-fg: #f3efe6;
-			--code-dim: #a8a399;
-			--ok: #15803d;
-			--font-body:
-				ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-			--font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-		}
-		@media (prefers-color-scheme: dark) {
-			:root:not([data-theme="light"]) {
-				--bg: #141312;
-				--fg: #eeeae2;
-				--muted: #a8a399;
-				--line: #2c2a27;
-				--card: #1b1a18;
-				--accent: #f97316;
-				--accent-soft: #2e1d12;
-				--code-bg: #0c0b0a;
-				--code-fg: #eeeae2;
-				--code-dim: #8a857c;
-				--ok: #4ade80;
-				color-scheme: dark;
-			}
-		}
-		:root[data-theme="dark"] {
-			--bg: #141312;
-			--fg: #eeeae2;
-			--muted: #a8a399;
-			--line: #2c2a27;
-			--card: #1b1a18;
-			--accent: #f97316;
-			--accent-soft: #2e1d12;
-			--code-bg: #0c0b0a;
-			--code-fg: #eeeae2;
-			--code-dim: #8a857c;
-			--ok: #4ade80;
-			color-scheme: dark;
-		}
-		* {
-			box-sizing: border-box;
-		}
-		body {
-			background: var(--bg);
-			color: var(--fg);
-			font: 17px / 1.6 var(--font-body);
-		}
-		main {
-			max-width: 820px;
-			margin: 0 auto;
-			padding-left: max(16px, env(safe-area-inset-left, 0px));
-			padding-right: max(16px, env(safe-area-inset-right, 0px));
-			padding-block: 32px 72px;
-		}
-		.brand {
-			font-weight: 700;
-			letter-spacing: -0.02em;
-			display: flex;
-			justify-content: space-between;
-			align-items: baseline;
-			gap: 16px;
-			flex-wrap: wrap;
-		}
-		.brand a {
-			color: var(--muted);
-			font-weight: 400;
-			font-size: 0.95rem;
-		}
-		h1 {
-			font-size: clamp(2rem, 5.5vw, 3rem);
-			line-height: 1.1;
-			letter-spacing: -0.03em;
-			margin: 40px 0 16px;
-			text-wrap: balance;
-		}
-		h2 {
-			font-size: 1.5rem;
-			letter-spacing: -0.02em;
-			margin: 64px 0 8px;
-			text-wrap: balance;
-		}
-		h3 {
-			font-size: 1.15rem;
-			letter-spacing: -0.01em;
-			margin: 0;
-		}
-		p {
-			margin: 0 0 12px;
-			max-width: 65ch;
-		}
-		.lede {
-			font-size: 1.2rem;
-			color: var(--muted);
-		}
-		.muted {
-			color: var(--muted);
-		}
-		a {
-			color: var(--accent);
-		}
-		a:focus-visible {
-			outline: 2px solid var(--accent);
-			outline-offset: 2px;
-		}
-		code {
-			font: 0.9em var(--font-mono);
-			background: var(--accent-soft);
-			padding: 1px 5px;
-			border-radius: 4px;
-		}
-		pre {
-			background: var(--code-bg);
-			color: var(--code-fg);
-			padding: 18px 20px;
-			border-radius: 10px;
-			overflow-x: auto;
-			font: 14px / 1.55 var(--font-mono);
-			margin: 24px 0;
-		}
-		pre code {
-			background: none;
-			padding: 0;
-			font: inherit;
-		}
-		.dim {
-			color: var(--code-dim);
-		}
-		.sample {
-			margin: 4px 0 6px;
-			font-size: 13px;
-			white-space: pre-wrap;
-			overflow-wrap: anywhere;
-		}
-		.sample.cols {
-			white-space: pre;
-		}
-		.sample .warn {
-			color: #fbbf24;
-		}
-		.sample .ok {
-			color: #4ade80;
-		}
-		.sample-note {
-			color: var(--muted);
-			font-size: 0.95rem;
-		}
-		.problem {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-			gap: 16px;
-			margin-top: 20px;
-		}
-		.problem div {
-			border: 1px solid var(--line);
-			background: var(--card);
-			border-radius: 10px;
-			padding: 18px 20px;
-			min-width: 0;
-		}
-		.problem p {
-			margin: 6px 0 0;
-			color: var(--muted);
-		}
-		.feature {
-			border-top: 1px solid var(--line);
-			padding-block: 28px;
-			display: grid;
-			gap: 10px;
-		}
-		.feature:last-of-type {
-			border-bottom: 1px solid var(--line);
-		}
-		.feature-head {
-			display: flex;
-			gap: 10px 14px;
-			align-items: baseline;
-			flex-wrap: wrap;
-		}
-		.tier {
-			font: 600 0.72rem / 1 var(--font-body);
-			text-transform: uppercase;
-			letter-spacing: 0.08em;
-			padding: 4px 8px;
-			border-radius: 999px;
-			border: 1px solid var(--line);
-			color: var(--muted);
-		}
-		.tier.pro {
-			border-color: var(--accent);
-			color: var(--accent);
-		}
-		.cmd {
-			font: 0.88rem var(--font-mono);
-			color: var(--muted);
-			overflow-wrap: anywhere;
-		}
-		.feature ul {
-			margin: 0;
-			padding-left: 20px;
-			max-width: 65ch;
-		}
-		.feature li {
-			margin-bottom: 4px;
-		}
-		.gain {
-			margin: 8px 0 0;
-			padding: 8px 14px;
-			border-radius: 8px;
-			background: color-mix(in srgb, var(--accent) 8%, transparent);
-		}
-		.gain strong {
-			color: var(--accent);
-		}
-		.table-wrap {
-			overflow-x: auto;
-			margin-top: 16px;
-		}
-		table {
-			border-collapse: collapse;
-			width: 100%;
-			min-width: 520px;
-			font-size: 0.95rem;
-		}
-		th,
-		td {
-			text-align: left;
-			padding: 10px 12px;
-			border-bottom: 1px solid var(--line);
-			vertical-align: top;
-		}
-		th {
-			font-size: 0.8rem;
-			text-transform: uppercase;
-			letter-spacing: 0.06em;
-			color: var(--muted);
-			font-weight: 600;
-		}
-		td.yes {
-			color: var(--ok);
-			font-weight: 600;
-		}
-		.price {
-			font-variant-numeric: tabular-nums;
-			font-weight: 700;
-		}
-		.facts {
-			display: grid;
-			gap: 8px;
-			margin-top: 16px;
-			padding-left: 20px;
-			max-width: 65ch;
-		}
-		footer {
-			margin-top: 56px;
-			color: var(--muted);
-			font-size: 0.92rem;
-		}
-		</style>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
 	</head>
 	<body>
-		<main>
-			<div class="brand">
-				<span>limitcast</span>
-				<span><a href="/">limitcast.dev</a> · <a href="/blog/">Blog</a></span>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/" aria-current="page">Guide</a>
+					<a href="/blog/">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
 			</div>
-
+		</header>
+		<main id="content" class="wrap reading guide-page">
 			<h1>Claude Code usage limits, plus Codex and Grok</h1>
 			<p class="lede">
 				limitcast is a command-line tool that shows what fills your context,
@@ -331,7 +79,15 @@ This example Claude Code session started at 102.7k tokens before the first messa
 - Disable 9 MCP servers you haven't used in 14 days (~0.9k): postman, context7, ...
 - Hide 66 skills from the model (~5.3k): dataviz, block-kit, ...</code></pre>
 
-			<h2>Start with your own setup</h2>
+			<nav class="guide-jumps" aria-label="On this page">
+				<ul>
+					<li><a href="#setup">Setup</a></li>
+					<li><a href="#weekly-results">Weekly results</a></li>
+					<li><a href="#usage">Usage</a></li>
+					<li><a href="#features">Features</a></li>
+				</ul>
+			</nav>
+			<h2 id="setup">Start with your own setup</h2>
 			<pre><code>npm install -g limitcast
 limitcast onboard</code></pre>
 			<p>
@@ -360,7 +116,7 @@ limitcast onboard</code></pre>
 				<code>LIMITCAST_ALLOW=1</code>
 				overrides it for a command/session until unset.
 			</p>
-			<h2>Check what earned its place this week</h2>
+			<h2 id="weekly-results">Check what earned its place this week</h2>
 			<p>
 				<code>limitcast results</code>
 				now puts a capacity report first: per-tool input, cached reads, output
@@ -385,7 +141,7 @@ limitcast onboard</code></pre>
 				local dashboard uses the same capacity calculations.
 			</p>
 
-			<h2>Where your plan goes</h2>
+			<h2 id="usage">Where your plan goes</h2>
 			<p class="muted">
 				Claude Code and Codex plans meter usage in rolling windows, such as a
 				5-hour window and a weekly one. Two things use them up faster than most
@@ -411,7 +167,7 @@ limitcast onboard</code></pre>
 				</div>
 			</div>
 
-			<h2>What limitcast does</h2>
+			<h2 id="features">What limitcast does</h2>
 			<p class="sample-note">
 				Each feature shows the exact text limitcast prints. The numbers are an
 				example; yours come from your own readings and transcripts.
@@ -1471,9 +1227,9 @@ limitcast install --guard    <span class="dim"># the subagent guard, free for ev
 limitcast doctor
 limitcast results            <span class="dim"># what limitcast did for you</span></code></pre>
 			<p class="muted">
-				Requires Node.js 22 or later on macOS, Linux, and Windows. Windows
-				also needs Git for Windows; WSL is optional. Homebrew 7 and later asks
-				you to trust a third-party tap before installing from it, hence the
+				Requires Node.js 22 or later on macOS, Linux, and Windows. Windows also
+				needs Git for Windows; WSL is optional. Homebrew 7 and later asks you to
+				trust a third-party tap before installing from it, hence the
 				<code>brew trust</code>. Restart Claude Code after installing. To add
 				the slash commands, run
 				<code
@@ -1484,12 +1240,27 @@ limitcast results            <span class="dim"># what limitcast did for you</spa
 				<code>/plugin marketplace add SamStull9007/limitcast</code>, then
 				<code>/plugin install limitcast@limitcast</code>.
 			</p>
-
-			<footer>
-				Free MIT-licensed project:
-				<a href="/#pricing">limitcast.dev</a>
-				· Support: support@limitcast.dev
-			</footer>
 		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/blog/">Blog</a> ·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
 	</body>
 </html>
