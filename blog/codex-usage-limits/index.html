@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Codex usage limits: check what’s left and when it resets</title>
+		<meta
+			name="description"
+			content="Check your Codex usage and reset times, understand the five-hour and weekly windows, and forecast when your allowance might run out."
+		>
+		<link rel="canonical" href="https://limitcast.dev/blog/codex-usage-limits/">
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta
+			property="og:url"
+			content="https://limitcast.dev/blog/codex-usage-limits/"
+		>
+		<meta
+			property="og:title"
+			content="Codex usage limits: check what’s left and when it resets"
+		>
+		<meta
+			property="og:description"
+			content="Check your Codex usage and reset times, understand the five-hour and weekly windows, and forecast when your allowance might run out."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-11-30">
+		<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Codex usage limits: check what’s left and when it resets",
+  "datePublished": "2026-11-30",
+  "author": { "@type": "Organization", "name": "Limitcast", "url": "https://limitcast.dev/" },
+  "publisher": { "@type": "Organization", "name": "Limitcast", "url": "https://limitcast.dev/" },
+  "image": "https://limitcast.dev/og.png",
+  "mainEntityOfPage": "https://limitcast.dev/blog/codex-usage-limits/"
+}
+</script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+			<article>
+				<h1>Codex usage limits: check what’s left and when it resets</h1>
+				<p class="byline">
+					<a href="/">Limitcast</a>
+					· <time datetime="2026-11-30">30 November 2026</time>
+				</p>
+				<p class="answer">
+					Open the
+					<a href="https://chatgpt.com/codex/settings/usage"
+						>Codex usage dashboard</a
+					>
+					to see your remaining allowance and the reset times for your plan. If
+					Codex already says you’ve reached a limit, check which window is
+					exhausted before deciding when to resume.
+				</p>
+
+				<h2>Where to check Codex usage</h2>
+				<p>
+					The dashboard shows account-level limits. In the Codex CLI, use
+					<code>/statusline</code>
+					to add limit readings to the terminal footer. Use
+					<code>/usage</code>
+					in current CLI versions to inspect account token activity.
+					<code>/status</code>
+					helps you check the current session’s model and context. See the
+					<a
+						href="https://learn.chatgpt.com/docs/developer-commands?surface=cli"
+						>Codex command reference</a
+					>.
+				</p>
+
+				<h2>How the five-hour and weekly limits work</h2>
+				<p>
+					Your plan determines which windows apply. When you see both a
+					five-hour window and a weekly window, they reset independently. A
+					five-hour reset can restore that window while the weekly allowance is
+					still exhausted. Use the reset times shown in your account. See
+					<a
+						href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+						>OpenAI’s guide to Codex plan limits</a
+					>.
+				</p>
+				<p>
+					A percentage of allowance and the number of messages it buys are
+					different measurements. A short question and a long task that reads
+					many files can use different amounts. The model and whether tasks run
+					locally or in the cloud also affect usage. OpenAI publishes
+					plan-specific estimates in its
+					<a href="https://learn.chatgpt.com/docs/pricing"
+						>Codex pricing and usage guide</a
+					>.
+				</p>
+
+				<h2>Forecast when you might hit a limit</h2>
+				<p>
+					The dashboard tells you what’s left and when it resets. If you want to
+					know whether your current pace will get you there, Limitcast reads the
+					usage snapshots in your local Codex session logs. It can show a
+					forecast once it has enough recent readings.
+				</p>
+				<pre><code>npm install -g limitcast
+limitcast status</code></pre>
+				<p>
+					The forecast needs no Codex hook. If there’s no recent reading, finish
+					a normal Codex turn and run <code>limitcast status</code> again.
+					<code>limitcast doctor</code>
+					checks data freshness. See the
+					<a href="/#install">platform requirements and installation steps</a>.
+				</p>
+				<p>
+					For example, if a weekly window is at 80% used on Tuesday and the
+					forecast shows it running out on Wednesday before a Thursday reset,
+					move a long parallel task to Thursday or reduce the number of agents
+					you start. The forecast can change as your pace changes. Your account
+					dashboard has the provider’s current reset times.
+				</p>
+
+				<h2>Hold new subagents when you’re close</h2>
+				<p>
+					If you frequently start parallel work near a limit, opt into the free
+					guard with <code>limitcast install --guard</code>. Restart Codex and
+					approve the new hook when prompted. When the forecast calls for a
+					hold, the guard can pause new subagent starts. Agents already running
+					can continue.
+				</p>
+
+				<div class="cta">
+					<p>
+						<a href="/guide/#features"
+							>Explore Limitcast’s forecast and guard</a
+						>
+						·
+						<a href="/blog/claude-code-usage-limits/"
+							>Check Claude Code usage limits</a
+						>
+						·
+						<a href="/#install">Install Limitcast</a>
+					</p>
+				</div>
+			</article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/blog/">Blog</a> ·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>

@@ -26,12 +26,14 @@
 		<meta property="og:image:height" content="630">
 		<meta name="twitter:card" content="summary_large_image">
 		<meta property="article:published_time" content="2026-10-25">
+		<meta property="article:modified_time" content="2026-11-30">
 		<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Do subagents burn your Claude Code limit faster?",
       "datePublished": "2026-10-25",
+      "dateModified": "2026-11-30",
       "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
       "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
       "image": "https://limitcast.dev/og.png",
@@ -71,16 +73,11 @@
 			</div>
 		</header>
 		<main id="content" class="wrap reading article-page">
-			<p class="pro-note">
-				Historical article. Since version 0.15.0, all Limitcast features are
-				free under the MIT License.
-				<a href="/#install">Install the current release</a>.
-			</p>
 			<article>
 				<h1>Do subagents burn your Claude Code limit faster?</h1>
 				<p class="byline">
 					<a href="/sam-stull/">Sam Stull</a>
-					· 25 October 2026
+					· 25 October 2026 · Updated 30 November 2026
 				</p>
 
 				<p>
@@ -186,8 +183,9 @@
 				<ul>
 					<li>
 						<b>Count before you fan out.</b>
-						Budget roughly 2% of a 5-hour window per subagent. Ten parallel
-						subagents near the end of a window are a fifth of it.
+						In this sample, ten typical subagents would use about a fifth of a
+						five-hour window. Measure your own agents before budgeting for a
+						large parallel run.
 					</li>
 					<li>
 						<b>Watch the long ones.</b>
@@ -201,9 +199,10 @@
 					</li>
 					<li>
 						<b>Stop new ones when the window is nearly gone.</b>
-						That's what limitcast's guard does: when a window is on pace to run
-						out within 30 minutes, it blocks new subagents in Claude Code and
-						Codex, and while a window is tight it starts them on Sonnet.
+						The optional Limitcast guard can hold new subagents in Claude Code
+						and Codex when a window is projected to run out before reset. In
+						Claude Code, it can also move new subagents to Sonnet while a window
+						is tight. See the <a href="/guide/#features">guard details</a>.
 					</li>
 				</ul>
 
@@ -232,7 +231,10 @@ limitcast install      # records your limit readings from the status line
 # use Claude Code for a day or two, then:
 limitcast results      # what moves your meter: new vs cached tokens
 limitcast report       # tokens by day, project, model and session, and the subagent share</pre>
-				<p>It is local-only and never uses your Claude login.</p>
+				<p>
+					These reports use locally recorded data and don’t use your Claude
+					login.
+				</p>
 
 				<div class="cta">
 					<p>

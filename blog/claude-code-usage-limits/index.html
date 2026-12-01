@@ -3,12 +3,10 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>
-			Claude Code usage limit reached: how the 5-hour and weekly limits work
-		</title>
+		<title>Claude Code usage limits: 5-hour and weekly resets</title>
 		<meta
 			name="description"
-			content="Hit your Claude Code usage limit? How the 5-hour session limit and the weekly limit reset, which tokens move the meter (new ones, far more than cached ones), and how to see the runout coming."
+			content="Hit a Claude Code usage limit? Check your 5-hour and weekly reset times, understand what uses your allowance, and forecast when the next limit might hit."
 		>
 		<link
 			rel="canonical"
@@ -23,23 +21,25 @@
 		>
 		<meta
 			property="og:title"
-			content="Claude Code usage limit reached: how the 5-hour and weekly limits work"
+			content="Claude Code usage limits: 5-hour and weekly resets"
 		>
 		<meta
 			property="og:description"
-			content="The 5-hour limit resets five hours after it starts; the weekly one at a fixed time. New tokens move the meter; cached ones barely do. How to see the runout coming."
+			content="How to check Claude Code’s 5-hour and weekly resets, understand your usage, and see when you might hit the next limit."
 		>
 		<meta property="og:image" content="https://limitcast.dev/og.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
 		<meta name="twitter:card" content="summary_large_image">
 		<meta property="article:published_time" content="2026-10-26">
+		<meta property="article:modified_time" content="2026-11-30">
 		<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      "headline": "Claude Code usage limit reached: how the 5-hour and weekly limits work",
+      "headline": "Claude Code usage limits: 5-hour and weekly resets",
       "datePublished": "2026-10-26",
+      "dateModified": "2026-11-30",
       "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
       "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
       "image": "https://limitcast.dev/og.png",
@@ -79,18 +79,11 @@
 			</div>
 		</header>
 		<main id="content" class="wrap reading article-page">
-			<p class="pro-note">
-				Historical article. Since version 0.15.0, all Limitcast features are
-				free under the MIT License.
-				<a href="/#install">Install the current release</a>.
-			</p>
 			<article>
-				<h1>
-					Claude Code usage limit reached: how the 5-hour and weekly limits work
-				</h1>
+				<h1>Claude Code usage limits: 5-hour and weekly resets</h1>
 				<p class="byline">
 					<a href="/sam-stull/">Sam Stull</a>
-					· 26 October 2026
+					· 26 October 2026 · Updated 30 November 2026
 				</p>
 
 				<p>
@@ -101,30 +94,31 @@
 				</p>
 
 				<p class="answer">
-					<b>There are two limits.</b>
-					A session limit that resets every five hours, and a weekly limit that
-					resets at a fixed time each week. What fills them is mostly
-					<b>new</b>
-					tokens: on my account, 1% of the 5-hour limit was about 166k new
-					tokens but about 11 million cached ones.
+					<b
+						>Open Settings → Usage in Claude to see which limit you reached and
+						when it resets.</b
+					>
+					Paid plans have a five-hour session limit and weekly limits. A weekly
+					limit can still block requests when there’s room in the five-hour
+					window. If you’ve enabled usage credits, Claude can continue on
+					credits when your plan’s allowance is exhausted.
 				</p>
 
 				<h2>The two windows</h2>
 				<ul>
 					<li>
 						<b>The 5-hour session limit.</b>
-						Anthropic's help center: paid plans have "a session limit that
-						resets every five hours, and weekly limits that reset once every
-						week" (<a
+						Paid Claude subscriptions have a session allowance that resets every
+						five hours (<a
 							href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
 							>How do usage and length limits work?</a
 						>).
 					</li>
 					<li>
 						<b>The weekly limit.</b>
-						It "reset[s] at a fixed time each week that is assigned to your
-						account", whenever you started using Claude (<a
-							href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
+						Your weekly reset is at an account-specific time. The Usage page
+						shows the reset day and time for each weekly limit (<a
+							href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
 							>What is the Pro plan?</a
 						>).
 					</li>
@@ -139,12 +133,17 @@
 					</li>
 				</ul>
 				<p>
-					When either one is used up you wait for its reset, or keep going on
-					paid extra usage if you've turned that on. A full weekly limit stops
-					you even with room left in the 5-hour window.
+					Claude Code and the other Claude apps share that allowance when you
+					use the same subscription. If you sign in with an API key or through
+					your organization, check Anthropic’s
+					<a
+						href="https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code"
+						>guide to Claude Code billing and limits</a
+					>
+					for your setup.
 				</p>
 
-				<h2>What fills them: new tokens, not cached ones</h2>
+				<h2>How new and cached tokens affected my usage</h2>
 				<p>
 					The meter is a percentage, and Anthropic doesn't say how many tokens a
 					percent is. I measured it on my own account by comparing each rise of
@@ -175,8 +174,9 @@
 					</table>
 				</div>
 				<p class="byline">
-					One account, one plan. A fit on the previous day gave about 200k and
-					10.7M, so read these as a range.
+					One account and one plan in October 2026. A fit on the previous day
+					gave about 200k and 10.7M. Your allowance and workload can yield
+					different figures.
 				</p>
 				<p>
 					A cached token counted roughly 1/67 as much as a new one. Claude Code
@@ -235,17 +235,18 @@ claude 7d  41%   +0.6%/h   -         Sun 03:00  6% left   OK</pre>
 						doesn't cry wolf.
 					</li>
 					<li>
-						The same line sits in your Claude Code status line, from the
-						readings Claude Code already passes to it. No login, nothing leaves
-						your machine.
+						The forecast also appears in the installed Claude Code status line.
+						Limitcast gets its readings from Claude Code on your machine and
+						does not use your Claude login.
 					</li>
 				</ul>
 				<p>
-					The free version gives you the forecast and the status line.
-					<a href="/#pricing">Pro</a>
-					also stops new subagents when a window is on pace to run out within 30
-					minutes, moves them to Sonnet while it's tight, and sends a desktop
-					notification before you hit the limit.
+					The forecast, status line, and optional subagent guard are free. Use
+					<code>limitcast install --guard --alerts</code>
+					to enable protection and notifications. The guard can hold new
+					subagents when the forecast shows a limit running out soon. The
+					<a href="/guide/#features">feature guide</a>
+					explains when it acts.
 				</p>
 
 				<h2>What to do when you're close</h2>
@@ -275,9 +276,11 @@ claude 7d  41%   +0.6%/h   -         Sun 03:00  6% left   OK</pre>
 limitcast install     # adds the forecast to your status line; backs up settings.json
 limitcast status      # every window: used, burn rate, runout time, reset</pre>
 				<p>
-					Node 20+, macOS or Linux. <a href="/#install">Install details</a> ·
+					Use Node.js 22 or later on macOS, Linux, or Windows. Native Windows
+					also requires Git for Windows.
+					<a href="/#install">See the installation steps</a>.
 					<code>limitcast uninstall</code>
-					restores your settings.
+					removes the recorder and restores the previous setup.
 				</p>
 
 				<div class="cta">
@@ -287,7 +290,7 @@ limitcast status      # every window: used, burn rate, runout time, reset</pre>
 					</p>
 					<p>
 						<a href="/">See what limitcast does</a>
-						· <a href="/#pricing">Free &amp; MIT</a> ·
+						· <a href="/blog/codex-usage-limits/">Check Codex usage limits</a> ·
 						<a href="/blog/tokens-per-percent/">How many tokens is 1%?</a>
 						· <a href="/blog/subagents/">Subagents and your limit</a> ·
 						<a href="/blog/prompt-cache-idle/"

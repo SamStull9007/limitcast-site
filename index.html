@@ -3,10 +3,10 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>Claude Code usage limits: forecast Codex and Grok too</title>
+		<title>Claude Code &amp; Codex Usage Limits | Limitcast</title>
 		<meta
 			name="description"
-			content="See when your Claude Code usage limits run out, including the 5-hour and weekly windows, and forecast Codex and Grok the same way. Local, free, no card."
+			content="Forecast when Claude Code, Codex, and Grok usage limits will run out. Track reset times, trim starting context, and guard new subagents. Free and open source."
 		>
 		<link rel="canonical" href="https://limitcast.dev/">
 		<link rel="icon" type="image/png" href="/icon.png">
@@ -15,20 +15,28 @@
 		<meta property="og:url" content="https://limitcast.dev/">
 		<meta
 			property="og:title"
-			content="Claude Code usage limits: forecast Codex and Grok too"
+			content="Claude Code &amp; Codex Usage Limits | Limitcast"
 		>
 		<meta
 			property="og:description"
-			content="See when your Claude Code usage limits run out, including the 5-hour and weekly windows, and forecast Codex and Grok the same way. Local, free, no card."
+			content="Forecast when Claude Code, Codex, and Grok usage limits will run out. Track reset times, trim starting context, and guard new subagents. Free and open source."
 		>
 		<meta property="og:image" content="https://limitcast.dev/og.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
 		<meta
 			property="og:image:alt"
-			content="limitcast: Stop getting locked out of Claude Code. A gauge with the forecast runout dashed to the limit."
+			content="Limitcast usage forecasts for Claude Code, Codex and Grok, with example terminal readings. Free and open source."
 		>
 		<meta name="twitter:card" content="summary_large_image">
+		<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Limitcast",
+  "url": "https://limitcast.dev/"
+}
+</script>
 		<script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +56,6 @@
   },
   "license": "https://github.com/SamStull9007/limitcast/blob/main/LICENSE",
   "isAccessibleForFree": true,
-  "softwareVersion": "0.20.10",
   "author": {
     "@type": "Person",
     "@id": "https://limitcast.dev/sam-stull/#person",
@@ -400,20 +407,32 @@ Estimated removable    <b>~6.2k tokens</b></pre>
 						<code>npx limitcast results</code>.</small
 					>
 				</p>
-				<p>
-					<a href="/blog/claude-code-usage-limits/"
-						>Claude Code usage limit reached: how the 5-hour and weekly limits
-						work →</a
-					><br>
-					<a href="/blog/tokens-per-percent/"
-						>How many tokens is 1% of your Claude Code limit? →</a
-					><br>
-					<a href="/blog/subagents/">Do subagents burn your limit faster? →</a>
-					<br>
-					<a href="/blog/prompt-cache-idle/"
-						>Why a long idle pause costs you: the prompt cache →</a
-					>
-				</p>
+				<h3>Usage limit guides</h3>
+				<ul>
+					<li>
+						<a href="/blog/claude-code-usage-limits/"
+							>Claude Code usage limits and reset times</a
+						>
+					</li>
+					<li>
+						<a href="/blog/codex-usage-limits/"
+							>Codex usage limits and reset times</a
+						>
+					</li>
+					<li>
+						<a href="/blog/tokens-per-percent/"
+							>How many tokens is 1% of your Claude Code limit?</a
+						>
+					</li>
+					<li>
+						<a href="/blog/subagents/">Do subagents burn your limit faster?</a>
+					</li>
+					<li>
+						<a href="/blog/prompt-cache-idle/"
+							>How idle time affects the prompt cache</a
+						>
+					</li>
+				</ul>
 
 				<details class="feature-reference" id="feature-reference">
 					<summary>Explore all features and CLI examples</summary>

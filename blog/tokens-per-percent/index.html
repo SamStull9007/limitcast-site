@@ -29,12 +29,14 @@
 		<meta property="og:image:height" content="630">
 		<meta name="twitter:card" content="summary_large_image">
 		<meta property="article:published_time" content="2026-10-25">
+		<meta property="article:modified_time" content="2026-11-30">
 		<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "How many tokens is 1% of your Claude Code limit?",
       "datePublished": "2026-10-25",
+      "dateModified": "2026-11-30",
       "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
       "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
       "image": "https://limitcast.dev/og.png",
@@ -74,16 +76,11 @@
 			</div>
 		</header>
 		<main id="content" class="wrap reading article-page">
-			<p class="pro-note">
-				Historical article. Since version 0.15.0, all Limitcast features are
-				free under the MIT License.
-				<a href="/#install">Install the current release</a>.
-			</p>
 			<article>
 				<h1>How many tokens is 1% of your Claude Code limit?</h1>
 				<p class="byline">
 					<a href="/sam-stull/">Sam Stull</a>
-					· 25 October 2026
+					· 25 October 2026 · Updated 30 November 2026
 				</p>
 
 				<p>
@@ -246,8 +243,8 @@
 				<h2>Measure your own</h2>
 				<p>
 					I built this measurement into limitcast, a free command-line tool for
-					Claude Code and Codex. It reads only the files Claude Code already
-					writes on your machine and sends nothing anywhere.
+					Claude Code, Codex, and Grok. This calibration uses Claude Code usage
+					readings and session data recorded on your machine.
 				</p>
 				<pre>npm install -g limitcast
 limitcast install      # records your limit readings from the status line

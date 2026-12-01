@@ -6,23 +6,20 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1, viewport-fit=cover"
 		>
-		<title>Claude Code usage limits: the limitcast guide</title>
+		<title>Limitcast Setup and Feature Guide</title>
 		<meta
 			name="description"
-			content="How limitcast handles Claude Code usage limits, including the 5-hour and weekly windows, and the same forecast for Codex and Grok. Runout, trim, the subagent guard, and the free MIT release."
+			content="Set up Limitcast for Claude Code, Codex, and Grok. See how the usage forecast, subagent guard, and reversible context trimming work."
 		>
 		<link rel="canonical" href="https://limitcast.dev/guide/">
 		<link rel="icon" type="image/png" href="/icon.png">
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 		<meta property="og:type" content="article">
 		<meta property="og:url" content="https://limitcast.dev/guide/">
-		<meta
-			property="og:title"
-			content="Claude Code usage limits: the limitcast guide"
-		>
+		<meta property="og:title" content="Limitcast Setup and Feature Guide">
 		<meta
 			property="og:description"
-			content="How limitcast handles Claude Code usage limits, including the 5-hour and weekly windows, and the same forecast for Codex and Grok. Runout, trim, the subagent guard, and the free MIT release."
+			content="Set up Limitcast for Claude Code, Codex, and Grok. See how the usage forecast, subagent guard, and reversible context trimming work."
 		>
 		<meta property="og:image" content="https://limitcast.dev/og.png">
 		<meta property="og:image:width" content="1200">
@@ -78,6 +75,13 @@ This example Claude Code session started at 102.7k tokens before the first messa
 ## Estimated removable context: ~6.2k tokens (6% of this starting context)
 - Disable 9 MCP servers you haven't used in 14 days (~0.9k): postman, context7, ...
 - Hide 66 skills from the model (~5.3k): dataviz, block-kit, ...</code></pre>
+
+			<p>
+				Looking for your account’s allowance? See how to check
+				<a href="/blog/claude-code-usage-limits/">Claude Code usage limits</a>
+				or
+				<a href="/blog/codex-usage-limits/">Codex usage limits</a>.
+			</p>
 
 			<nav class="guide-jumps" aria-label="On this page">
 				<ul>
