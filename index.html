@@ -74,7 +74,7 @@
       "name": "Does it send my code or prompts anywhere?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Limitcast reads usage and session logs locally, needs no license key or payment-service connection, and does not upload code or prompts. Optional phone or webhook notifications send notification text to the service you configure; they are off by default. Grok's weekly usage is also off by default; when you turn it on, your Grok login goes to grok.com, and nowhere else, to ask for your usage. Optional optimizer model learning/judging uses your authenticated Codex CLI, sends only allowlisted check commands, counts and hashed identities, and consumes your Codex allowance. It is off by default."
+        "text": "Limitcast reads usage and session logs locally, needs no license key or payment-service connection, and does not upload code or prompts. Optional phone or webhook notifications send notification text to the service you configure; they are off by default. Grok's weekly usage is also off by default; when you turn it on, your Grok login goes to grok.com, and nowhere else, to ask for your usage. Optional optimizer model learning/judging uses your authenticated Codex CLI, sends only allowlisted check commands, counts and hashed identities, and consumes your Codex allowance. It is off by default. An optional update check, off until you turn it on with limitcast update-check on, asks registry.npmjs.org once a day for the latest published version and sends nothing about you or your usage."
       }
     },
     {
@@ -371,7 +371,9 @@ Estimated removable    <b>~6.2k tokens</b></pre>
 			<p class="pro-note">
 				Your code and prompts stay on your machine. Optional Grok usage uses
 				your Grok login. Optional optimizer model calls use your authenticated
-				Codex CLI and consume your Codex allowance. Both are off by default.
+				Codex CLI and consume your Codex allowance. Both are off by default. An
+				optional update check, also off until you turn it on, asks npm for the
+				latest version number and sends nothing about you.
 				<a href="#faq">Read the privacy FAQ</a>.
 			</p>
 			<div class="reference">
@@ -1354,7 +1356,10 @@ limitcast install          # backs up settings and adds the recorder</pre>
 						goes to grok.com, and nowhere else, to ask for your usage. Optional
 						optimizer model learning/judging uses your authenticated Codex CLI,
 						sends only allowlisted check commands, counts and hashed identities,
-						and consumes your Codex allowance. It is off by default.
+						and consumes your Codex allowance. It is off by default. An optional
+						update check, off until you turn it on with limitcast update-check
+						on, asks registry.npmjs.org once a day for the latest published
+						version and sends nothing about you or your usage.
 					</p>
 				</details>
 				<details>

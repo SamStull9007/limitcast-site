@@ -605,8 +605,15 @@ Subagent budget: 15% of each 5-hour window. Used this window so far: ≈6.4%. On
 				</div>
 				<ul>
 					<li>
-						Tokens by tool (Claude Code, Codex, Grok), day, project, model and
-						session.
+						Tokens by tool (Claude Code, Codex, Grok, Gemini CLI), day, project,
+						model and session. Gemini CLI is read for reports only: its dollars
+						show a dash because limitcast has no price for its models, and it
+						has no forecast or guard.
+					</li>
+					<li>
+						<code>--json</code>
+						and <code>--csv</code> give the same usage as flat rows (one per
+						day, tool, project and model) for scripts and spreadsheets.
 					</li>
 					<li>The share of tokens that went to subagents.</li>
 					<li>
@@ -636,6 +643,93 @@ Subagents used <b>21%</b> of Claude tokens.</pre>
 					<strong>Benefit:</strong>
 					shows which projects, models or habits use up your plan, across all
 					three tools in one report.
+				</p>
+			</section>
+
+			<section class="feature">
+				<div class="feature-head">
+					<h3>Always in view</h3>
+
+					<span class="cmd">limitcast status --line | --watch</span>
+				</div>
+				<ul>
+					<li>
+						<code>status --line</code>
+						prints the forecast as one short line for a tmux bar or shell
+						prompt. A window on pace to run out adds when.
+					</li>
+					<li>
+						<code>status --watch</code>
+						redraws the full table every few seconds in a spare pane.
+					</li>
+					<li>
+						Neither makes a network request. Setups for tmux, zsh, Raycast and
+						SwiftBar are in
+						<a
+							href="https://github.com/SamStull9007/limitcast/blob/main/docs/status-bar.md"
+							>docs/status-bar.md</a
+						>.
+					</li>
+				</ul>
+				<pre class="sample">$ limitcast status --line
+5h 42% · 7d 80% ⚠ out Thu 14:00</pre>
+				<p class="gain">
+					<strong>Benefit:</strong>
+					the forecast stays on screen without running a command, with no menu
+					bar app to install.
+				</p>
+			</section>
+
+			<section class="feature">
+				<div class="feature-head">
+					<h3>Dollar cap per session</h3>
+
+					<span class="cmd">limitcast budget session &lt;usd&gt;</span>
+				</div>
+				<ul>
+					<li>
+						For API-billed use. The cost is the API-equivalent list price of
+						everything a Claude Code session sent, subagents included.
+					</li>
+					<li>
+						A notice at 80%. At the cap your next message is held once (send it
+						again to go ahead) and new subagents are held until you raise the
+						cap, and again at each whole multiple of it.
+					</li>
+					<li>
+						Needs <code>install --guard</code>. Tokens on a model with no list
+						price are not counted, and the message says so.
+					</li>
+				</ul>
+				<p class="gain">
+					<strong>Benefit:</strong>
+					a runaway session meets a stop you chose, before the invoice.
+				</p>
+			</section>
+
+			<section class="feature">
+				<div class="feature-head">
+					<h3>For agents</h3>
+
+					<span class="cmd">limitcast mcp</span>
+				</div>
+				<ul>
+					<li>
+						A read-only MCP server with two tools, <code>limitcast_status</code>
+						and <code>limitcast_report</code>, so an agent can check its own
+						window before it spawns subagents.
+					</li>
+					<li>
+						Opt-in and not in the plugins: every tool an MCP server lists adds
+						to the starting context of each session. These two come to about 250
+						tokens.
+					</li>
+				</ul>
+				<pre class="sample">$ claude mcp add limitcast -- limitcast mcp</pre>
+				<p class="gain">
+					<strong>Benefit:</strong>
+					the agent can run fewer subagents or wait, instead of finding out when
+					the window runs out. Enforcement stays in the guard hook.
 				</p>
 			</section>
 
