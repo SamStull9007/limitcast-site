@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover"
+		>
+		<title>
+			Limitcast vs CodeBurn: Usage Limits and Spend Tracking Compared
+		</title>
+		<meta
+			name="description"
+			content="A sourced comparison of Limitcast and CodeBurn for Claude Code, Codex and Grok: limit forecasting, subagent guard, context trimming, platform coverage, and where each is stronger. Checked 3 December 2026."
+		>
+		<link rel="canonical" href="https://limitcast.dev/compare/codeburn/">
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta property="og:url" content="https://limitcast.dev/compare/codeburn/">
+		<meta
+			property="og:title"
+			content="Limitcast vs CodeBurn: Usage Limits and Spend Tracking Compared"
+		>
+		<meta
+			property="og:description"
+			content="A sourced comparison of Limitcast and CodeBurn for Claude Code, Codex and Grok: limit forecasting, subagent guard, context trimming, platform coverage, and where each is stronger."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading compare-page">
+			<h1>Limitcast vs CodeBurn</h1>
+			<p class="lede">
+				Both are free, MIT-licensed tools that read the session files your
+				coding agents already write. CodeBurn answers
+				<em>where did my AI spend go?</em>
+				across 42 tools. Limitcast answers
+				<em
+					>will this usage window last until it resets, and what should I hold
+					or trim?</em
+				>
+				for Claude Code, Codex and Grok. Many people could reasonably run both.
+			</p>
+			<p class="sample-note">
+				<small
+					>Checked <time datetime="2026-12-03">3 December 2026</time> against
+					CodeBurn's
+					<a href="https://github.com/getagentseal/codeburn#readme">README</a>
+					and its Plans and quota, Guard, CLI, How it works and Optimize docs.
+					"No equivalent found" means we did not find the feature on those
+					pages, not that it can never exist; CodeBurn ships often, so confirm
+					anything that matters to you. Limitcast is made by the author of this
+					site and is not affiliated with CodeBurn or AgentSeal.</small
+				>
+			</p>
+
+			<h2 id="short-version">The short version</h2>
+			<ul>
+				<li>
+					<strong>Choose CodeBurn</strong>
+					if you want a full cost dashboard: spend by project, branch, model and
+					task, across many tools, with a desktop app, menu bar and VS Code
+					extension.
+				</li>
+				<li>
+					<strong>Choose Limitcast</strong>
+					if your problem is running out of a Claude Code, Codex or Grok
+					allowance mid-task: it forecasts the runout clock time and can hold
+					new subagents before the window is gone.
+				</li>
+				<li>
+					<strong>Run both</strong>
+					for accounting plus protection. They read the same local files and do
+					not need each other. We have not tested running both tools' Claude
+					Code guards together.
+				</li>
+			</ul>
+
+			<h2 id="at-a-glance">At a glance</h2>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th></th>
+							<th>Limitcast</th>
+							<th>CodeBurn</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Main question</td>
+							<td>Will my window last until reset?</td>
+							<td>Where did my AI spend go?</td>
+						</tr>
+						<tr>
+							<td>Price and license</td>
+							<td>Free, all features, MIT</td>
+							<td>Free, MIT; funded by sponsors</td>
+						</tr>
+						<tr>
+							<td>Tools covered</td>
+							<td>Claude Code, Codex, Grok</td>
+							<td>42 tools, per its README</td>
+						</tr>
+						<tr>
+							<td>Surfaces</td>
+							<td>
+								CLI, status line, hooks, Claude Code plugin, local HTML report
+							</td>
+							<td>
+								CLI, desktop app, macOS menu bar and Windows tray, Linux GNOME
+								panel, VS Code extension, web dashboard, MCP server
+							</td>
+						</tr>
+						<tr>
+							<td>What leaves your machine</td>
+							<td>
+								Nothing by default. Phone and webhook alerts, Grok weekly usage
+								and optimizer model calls are optional and off by default.
+							</td>
+							<td>
+								No account and no proxy. Prices refresh daily from LiteLLM,
+								<code>codeburn quota</code>
+								uses the logins your tools already hold, and device sync is a
+								preview feature.
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="limitcast-only">
+				What Limitcast has that we found no equivalent for
+			</h2>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>Limitcast</th>
+							<th>What it does</th>
+							<th>CodeBurn's nearest feature</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Runout-time forecast</td>
+							<td>
+								Burn rate gives the clock time each 5-hour and weekly window
+								runs out, with NEAR and AT_RISK tiers, and says which window
+								binds first and where else you have room.
+							</td>
+							<td>
+								<code>quota</code>
+								shows used percent and reset time per window; its pace figure is
+								monthly spend against your plan.
+							</td>
+						</tr>
+						<tr>
+							<td>Window-aware subagent guard</td>
+							<td>
+								Holds new subagents when that tool's window is on pace to run
+								out. Works on Claude Code, Codex and Grok; running agents
+								continue.
+							</td>
+							<td>
+								<code>guard</code>
+								caps dollars per session ($5 warn, $15 stop by default) on
+								Claude Code. It is not aware of limit windows.
+							</td>
+						</tr>
+						<tr>
+							<td>Subagent receipts and budgets</td>
+							<td>
+								Shows what each finished subagent cost as a share of your
+								window, and lets you budget subagents per window or cap starts
+								per type.
+							</td>
+							<td>No equivalent found.</td>
+						</tr>
+						<tr>
+							<td>Subagent model pinning</td>
+							<td>
+								Runs a subagent type on a model you choose, and moves new Claude
+								subagents to Sonnet while a window is tight.
+							</td>
+							<td>No equivalent found.</td>
+						</tr>
+						<tr>
+							<td>Cold-cache warning</td>
+							<td>
+								Tells you what the next message costs after 5 idle minutes and
+								holds it once after 60.
+							</td>
+							<td>No equivalent found.</td>
+						</tr>
+						<tr>
+							<td>Alerts that reach you</td>
+							<td>
+								Desktop, phone (ntfy) and Slack or Discord webhook
+								notifications, plus a notice when the limit itself changes by
+								15% or more.
+							</td>
+							<td>No equivalent found.</td>
+						</tr>
+						<tr>
+							<td>Daily pacing and after-reset jobs</td>
+							<td>
+								<code>today 6% left</code>
+								for weekly windows, an optional hold when today's share is used,
+								and <code>after-reset</code> to run a command once the window
+								resets.
+							</td>
+							<td>No equivalent found.</td>
+						</tr>
+						<tr>
+							<td>Large tool-output notice</td>
+							<td>
+								Flags a single tool result of about 20k tokens or more and
+								suggests what to ask for next time.
+							</td>
+							<td>No equivalent found.</td>
+						</tr>
+						<tr>
+							<td>Auto-memory audit</td>
+							<td>
+								Checks how much of <code>MEMORY.md</code> Claude Code actually
+								loads, finds broken links and orphaned notes, and splits
+								oversized files.
+							</td>
+							<td>No equivalent found.</td>
+						</tr>
+						<tr>
+							<td>Repository optimizer</td>
+							<td>
+								Opt-in: learns working check commands, prunes unused built-in
+								capabilities and MCP servers per repository, and builds a
+								bounded source map.
+							</td>
+							<td>
+								<code>optimize</code>
+								covers config waste, not these per repository controls.
+							</td>
+						</tr>
+						<tr>
+							<td>Status line that wraps yours</td>
+							<td>
+								Keeps your existing status line and adds the forecast under it.
+							</td>
+							<td><code>guard --statusline</code> shows session cost.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="overlap">Where the two overlap</h2>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th></th>
+							<th>Limitcast</th>
+							<th>CodeBurn</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Usage reports</td>
+							<td>
+								<code>report</code>: tokens by day, project, model and session,
+								with API-equivalent cost
+							</td>
+							<td>
+								Dashboard, sessions, export; broader analytics (see below)
+							</td>
+						</tr>
+						<tr>
+							<td>Trimming wasted context</td>
+							<td>
+								<code>trim</code>
+								names unused skills and MCP servers, with apply, undo and a
+								keep-list; also for Codex and Grok
+							</td>
+							<td>
+								<code>optimize</code>
+								grades your setup, estimates savings, applies and undoes fixes,
+								and checks results later with
+								<code>act report</code>
+							</td>
+						</tr>
+						<tr>
+							<td>Loop and retry detection</td>
+							<td>Optimizer failure-loop detection (opt-in)</td>
+							<td>Guard stops repeated identical calls and retried commands</td>
+						</tr>
+						<tr>
+							<td>Plan fit</td>
+							<td>
+								<code>plan</code>
+								says whether a smaller or larger plan would have fit your peaks
+							</td>
+							<td>
+								<code>plan set</code>
+								and <code>quota</code> show how much of your plan is used
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="codeburn-stronger">Where CodeBurn is stronger</h2>
+			<ul>
+				<li>
+					<strong>Coverage.</strong>
+					42 tools, from Cursor and Copilot to Gemini CLI and Zed, against
+					Limitcast's three.
+				</li>
+				<li>
+					<strong>Interfaces.</strong>
+					A desktop app, menu bar and tray, a Capacity Dock, a GNOME panel, a VS
+					Code extension, a web dashboard and an MCP server. Limitcast is a
+					terminal tool plus a local HTML report.
+				</li>
+				<li>
+					<strong>Spend analytics.</strong>
+					Drill into sessions and turns, cost by git branch, side-by-side model
+					and period comparison, spend matched to pull requests, and CSV or JSON
+					export.
+				</li>
+				<li>
+					<strong>Dollar caps.</strong>
+					Soft and hard per-session dollar limits that stop a runaway session.
+				</li>
+				<li>
+					<strong>Community.</strong>
+					About 12,000 GitHub stars and a Discord at the time of checking, plus
+					signed and notarized macOS builds. Limitcast is a much smaller
+					project.
+				</li>
+			</ul>
+
+			<h2 id="try-it">Try Limitcast alongside it</h2>
+			<p>
+				Limitcast is read-only until you install it. Run the setup check, then
+				see your own forecast.
+			</p>
+			<pre><code>npm install -g limitcast
+limitcast onboard
+limitcast status</code></pre>
+			<div class="cta">
+				<p>
+					See every feature in the
+					<a href="/guide/">setup and feature guide</a>, compare more tools on
+					the <a href="/#compare">homepage table</a>, or read the source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>.
+				</p>
+			</div>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/blog/">Blog</a> ·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
