@@ -135,6 +135,7 @@ const outputs = {
 for (const [file, type, current, state] of [
 	["guide/index.html", "guide-page", "/guide/", "page"],
 	["sam-stull/index.html", "author-page"],
+	["compare/codeburn/index.html", "compare-page"],
 	...posts.map(({ slug }) => [
 		`blog/${slug}/index.html`,
 		"article-page",

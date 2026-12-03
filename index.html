@@ -1162,9 +1162,9 @@ Will run at 17:00 (after the claude 5h reset), in the background. Output: ~/.loc
 							<tr>
 								<td>What it is</td>
 								<td>CLI, status line and hooks</td>
-								<td>CLI reports</td>
+								<td>CLI reports and a status line (beta)</td>
 								<td>macOS menu bar app</td>
-								<td>Menu bar app (macOS, Linux)</td>
+								<td>Menu bar app (macOS), Linux desktop app and CLI</td>
 								<td>
 									Desktop app, menu bar, VS Code extension, MCP server and CLI
 								</td>
@@ -1173,9 +1173,9 @@ Will run at 17:00 (after the claude 5h reset), in the background. Output: ~/.loc
 							<tr>
 								<td>Tools covered</td>
 								<td>Claude Code, Codex, Grok</td>
-								<td>18 tools</td>
-								<td>10+ tools</td>
-								<td>Many providers</td>
+								<td>20 tools</td>
+								<td>20 providers</td>
+								<td>100+ providers</td>
 								<td>42 tools</td>
 								<td>Claude Code</td>
 							</tr>
@@ -1185,14 +1185,22 @@ Will run at 17:00 (after the claude 5h reset), in the background. Output: ~/.loc
 									Clock time from your burn rate, plus today's share of the week
 								</td>
 								<td>5-hour block tracking</td>
-								<td>Pace label (running hot / on track)</td>
-								<td>Countdown to each reset</td>
 								<td>
-									Used percent and reset time per window (<code
-										>codeburn quota</code
-									>); whether the month is on pace to run past your plan
+									Forecast of whether a window lasts until reset, or when it
+									runs out; a notification before you run out
 								</td>
-								<td>No forecast; asks once a window is 80% used</td>
+								<td>
+									Countdown to each reset; quota notifications and
+									upcoming-reset warnings
+								</td>
+								<td>
+									Menu bar and Windows tray forecast the runout and alert before
+									it; the CLI shows used percent and reset time
+								</td>
+								<td>
+									No clock time; asks before new agents when the 5-hour pace
+									would fill the window within the hour
+								</td>
 							</tr>
 							<tr>
 								<td>Stops subagents before you run out</td>
@@ -1203,14 +1211,18 @@ Will run at 17:00 (after the claude 5h reset), in the background. Output: ~/.loc
 									window
 								</td>
 								<td>No</td>
-								<td>No (hooks observe only)</td>
+								<td>
+									No (session hooks only send Started and Finished
+									notifications)
+								</td>
 								<td>No</td>
 								<td>
 									Spending caps per session ($5 warn, $15 stop by default), not
 									per window
 								</td>
 								<td>
-									Yes, Claude Code: asks before new agents and caps fan-out
+									Yes, Claude Code: asks at 80% full and refuses new agents at
+									95%, plus pace, concurrency and token caps
 								</td>
 							</tr>
 							<tr>
@@ -1225,13 +1237,16 @@ Will run at 17:00 (after the claude 5h reset), in the background. Output: ~/.loc
 								<td>
 									Finds waste and applies reversible config changes (Optimize)
 								</td>
-								<td>Asks before re-reading a very large context</td>
+								<td>Asks before a prompt re-reads 500k tokens of context</td>
 							</tr>
 							<tr>
 								<td>Uses your logins</td>
 								<td>Optional Grok usage and Codex model calls</td>
 								<td>No</td>
-								<td>Yes, for its usage API probe</td>
+								<td>
+									Yes: runs <code>claude /usage</code> or reads your stored
+									Claude login
+								</td>
 								<td>Yes, reuses provider sessions (OAuth, cookies)</td>
 								<td>For live limits (<code>codeburn quota</code>)</td>
 								<td>No</td>
@@ -1241,11 +1256,11 @@ Will run at 17:00 (after the claude 5h reset), in the background. Output: ~/.loc
 				</div>
 				<p>
 					<small>
-						From each project's public README, October 2026 (the CodeBurn column
-						was rechecked on 3 December 2026). If you only want to see your
-						numbers, the free tools are great. If you only want subagent caps in
-						Claude Code, agent-usage-guard is a good free option; limitcast adds
-						the runout forecast, Codex, and the starting-context trim. For a
+						From each project's public README, changelog and docs, rechecked on
+						3 December 2026. If you only want to see your numbers, the free
+						tools are great. If you only want subagent caps in Claude Code,
+						agent-usage-guard is a good free option; limitcast adds the runout
+						forecast, Codex, and the starting-context trim. For a
 						feature-by-feature look, read
 						<a href="/compare/codeburn/">limitcast vs CodeBurn</a>.
 					</small>
@@ -1436,7 +1451,9 @@ limitcast install          # backs up settings and adds the recorder</pre>
 					>
 					·
 					<a href="/guide/">Feature guide</a>
-					· <a href="/blog/">Blog</a> ·
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
 					<a href="mailto:support@limitcast.dev">Support</a>
 				</p>
 				limitcast is an independent tool and is not affiliated with Anthropic or

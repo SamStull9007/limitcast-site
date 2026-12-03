@@ -11,7 +11,7 @@
 		</title>
 		<meta
 			name="description"
-			content="A sourced comparison of Limitcast and CodeBurn for Claude Code, Codex and Grok: limit forecasting, subagent guard, context trimming, platform coverage, and where each is stronger. Checked 3 December 2026."
+			content="A sourced comparison of Limitcast and CodeBurn for Claude Code, Codex and Grok: limit forecasting, alerts, subagent guard, context trimming, platform coverage, and where each is stronger. Checked 3 December 2026."
 		>
 		<link rel="canonical" href="https://limitcast.dev/compare/codeburn/">
 		<link rel="icon" type="image/png" href="/icon.png">
@@ -24,7 +24,7 @@
 		>
 		<meta
 			property="og:description"
-			content="A sourced comparison of Limitcast and CodeBurn for Claude Code, Codex and Grok: limit forecasting, subagent guard, context trimming, platform coverage, and where each is stronger."
+			content="A sourced comparison of Limitcast and CodeBurn for Claude Code, Codex and Grok: limit forecasting, alerts, subagent guard, context trimming, platform coverage, and where each is stronger."
 		>
 		<meta property="og:image" content="https://limitcast.dev/og.png">
 		<meta property="og:image:width" content="1200">
@@ -68,23 +68,28 @@
 				Both are free, MIT-licensed tools that read the session files your
 				coding agents already write. CodeBurn answers
 				<em>where did my AI spend go?</em>
-				across 42 tools. Limitcast answers
+				across 42 tools, and its desktop apps also show your quota windows.
+				Limitcast answers
 				<em
 					>will this usage window last until it resets, and what should I hold
 					or trim?</em
 				>
-				for Claude Code, Codex and Grok. Many people could reasonably run both.
+				for Claude Code, Codex and Grok, from the terminal, and it can act on
+				the answer. Many people could reasonably run both.
 			</p>
 			<p class="sample-note">
 				<small
 					>Checked <time datetime="2026-12-03">3 December 2026</time> against
 					CodeBurn's
-					<a href="https://github.com/getagentseal/codeburn#readme">README</a>
-					and its Plans and quota, Guard, CLI, How it works and Optimize docs.
-					"No equivalent found" means we did not find the feature on those
-					pages, not that it can never exist; CodeBurn ships often, so confirm
-					anything that matters to you. Limitcast is made by the author of this
-					site and is not affiliated with CodeBurn or AgentSeal.</small
+					<a href="https://github.com/getagentseal/codeburn#readme">README</a>,
+					its docs, its 0.9.28 changelog and the source on its main branch. One
+					conflict: the README FAQ still says CodeBurn does not predict when you
+					will run out, while the changelog says its macOS menu bar and Windows
+					tray do, so this page follows the changelog and the code. "No
+					equivalent found" means we searched its docs and source and found
+					nothing. CodeBurn ships often, so confirm anything that matters to
+					you. Limitcast is made by the author of this site and is not
+					affiliated with CodeBurn or AgentSeal.</small
 				>
 			</p>
 
@@ -93,14 +98,15 @@
 				<li>
 					<strong>Choose CodeBurn</strong>
 					if you want a full cost dashboard: spend by project, branch, model and
-					task, across many tools, with a desktop app, menu bar and VS Code
-					extension.
+					task across many tools, plus always-visible quota gauges in a desktop
+					app, menu bar, tray or dock.
 				</li>
 				<li>
 					<strong>Choose Limitcast</strong>
 					if your problem is running out of a Claude Code, Codex or Grok
-					allowance mid-task: it forecasts the runout clock time and can hold
-					new subagents before the window is gone.
+					allowance mid-task and you want the forecast in your terminal and
+					status line, with the option to hold new subagents before the window
+					is gone.
 				</li>
 				<li>
 					<strong>Run both</strong>
@@ -149,138 +155,17 @@
 						<tr>
 							<td>What leaves your machine</td>
 							<td>
-								Nothing by default. Phone and webhook alerts, Grok weekly usage
-								and optimizer model calls are optional and off by default.
+								No telemetry. Phone and webhook alerts, Grok weekly usage and
+								optimizer model calls are optional and off by default.
 							</td>
 							<td>
-								No account and no proxy. Prices refresh daily from LiteLLM,
+								The CLI sends nothing. The desktop app, menu bar and Windows
+								tray send an anonymous usage report, on by default and listed in
+								its README. Prices refresh daily from LiteLLM,
 								<code>codeburn quota</code>
 								uses the logins your tools already hold, and device sync is a
 								preview feature.
 							</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
-
-			<h2 id="limitcast-only">
-				What Limitcast has that we found no equivalent for
-			</h2>
-			<div class="table-wrap">
-				<table>
-					<thead>
-						<tr>
-							<th>Limitcast</th>
-							<th>What it does</th>
-							<th>CodeBurn's nearest feature</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td>Runout-time forecast</td>
-							<td>
-								Burn rate gives the clock time each 5-hour and weekly window
-								runs out, with NEAR and AT_RISK tiers, and says which window
-								binds first and where else you have room.
-							</td>
-							<td>
-								<code>quota</code>
-								shows used percent and reset time per window; its pace figure is
-								monthly spend against your plan.
-							</td>
-						</tr>
-						<tr>
-							<td>Window-aware subagent guard</td>
-							<td>
-								Holds new subagents when that tool's window is on pace to run
-								out. Works on Claude Code, Codex and Grok; running agents
-								continue.
-							</td>
-							<td>
-								<code>guard</code>
-								caps dollars per session ($5 warn, $15 stop by default) on
-								Claude Code. It is not aware of limit windows.
-							</td>
-						</tr>
-						<tr>
-							<td>Subagent receipts and budgets</td>
-							<td>
-								Shows what each finished subagent cost as a share of your
-								window, and lets you budget subagents per window or cap starts
-								per type.
-							</td>
-							<td>No equivalent found.</td>
-						</tr>
-						<tr>
-							<td>Subagent model pinning</td>
-							<td>
-								Runs a subagent type on a model you choose, and moves new Claude
-								subagents to Sonnet while a window is tight.
-							</td>
-							<td>No equivalent found.</td>
-						</tr>
-						<tr>
-							<td>Cold-cache warning</td>
-							<td>
-								Tells you what the next message costs after 5 idle minutes and
-								holds it once after 60.
-							</td>
-							<td>No equivalent found.</td>
-						</tr>
-						<tr>
-							<td>Alerts that reach you</td>
-							<td>
-								Desktop, phone (ntfy) and Slack or Discord webhook
-								notifications, plus a notice when the limit itself changes by
-								15% or more.
-							</td>
-							<td>No equivalent found.</td>
-						</tr>
-						<tr>
-							<td>Daily pacing and after-reset jobs</td>
-							<td>
-								<code>today 6% left</code>
-								for weekly windows, an optional hold when today's share is used,
-								and <code>after-reset</code> to run a command once the window
-								resets.
-							</td>
-							<td>No equivalent found.</td>
-						</tr>
-						<tr>
-							<td>Large tool-output notice</td>
-							<td>
-								Flags a single tool result of about 20k tokens or more and
-								suggests what to ask for next time.
-							</td>
-							<td>No equivalent found.</td>
-						</tr>
-						<tr>
-							<td>Auto-memory audit</td>
-							<td>
-								Checks how much of <code>MEMORY.md</code> Claude Code actually
-								loads, finds broken links and orphaned notes, and splits
-								oversized files.
-							</td>
-							<td>No equivalent found.</td>
-						</tr>
-						<tr>
-							<td>Repository optimizer</td>
-							<td>
-								Opt-in: learns working check commands, prunes unused built-in
-								capabilities and MCP servers per repository, and builds a
-								bounded source map.
-							</td>
-							<td>
-								<code>optimize</code>
-								covers config waste, not these per repository controls.
-							</td>
-						</tr>
-						<tr>
-							<td>Status line that wraps yours</td>
-							<td>
-								Keeps your existing status line and adds the forecast under it.
-							</td>
-							<td><code>guard --statusline</code> shows session cost.</td>
 						</tr>
 					</tbody>
 				</table>
@@ -297,6 +182,44 @@
 						</tr>
 					</thead>
 					<tbody>
+						<tr>
+							<td>Runout forecast</td>
+							<td>
+								Clock time from your burn rate for each 5-hour and weekly
+								window, in the CLI and status line, with NEAR and AT_RISK tiers.
+								Says which window binds first and where else you have room.
+							</td>
+							<td>
+								The macOS menu bar and Windows tray forecast when a window runs
+								out ("out 15:40") and alert once before the reset. The CLI
+								<code>quota</code>
+								command shows used percent and reset time.
+							</td>
+						</tr>
+						<tr>
+							<td>Quota alerts</td>
+							<td>
+								Desktop notifications when a Claude window turns NEAR, AT_RISK
+								or HIT, and when it resets.
+							</td>
+							<td>
+								Threshold alert (70, 80 or 90%) and a forecast alert in the menu
+								bar and tray.
+							</td>
+						</tr>
+						<tr>
+							<td>Subagent cost reporting</td>
+							<td>
+								A receipt for each finished subagent, as a share of your window
+								or in API-equivalent dollars, and the subagent share in
+								<code>report</code>.
+							</td>
+							<td>
+								An Agents view with each subagent's lifecycle and cost,
+								<code>models --by-agent</code>, and
+								<code>sessions --by-work-unit</code>.
+							</td>
+						</tr>
 						<tr>
 							<td>Usage reports</td>
 							<td>
@@ -337,6 +260,140 @@
 								and <code>quota</code> show how much of your plan is used
 							</td>
 						</tr>
+						<tr>
+							<td>Several Claude accounts</td>
+							<td>
+								Lists your other Claude accounts and points to one with room
+							</td>
+							<td>
+								Splits usage by the account that was active; one menu bar row
+								per account
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="limitcast-only">
+				What Limitcast has that we found no equivalent for
+			</h2>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>Limitcast</th>
+							<th>What it does</th>
+							<th>CodeBurn's nearest feature</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Window-aware subagent guard</td>
+							<td>
+								Holds new subagents when that tool's window is on pace to run
+								out. Works on Claude Code, Codex and Grok; running agents
+								continue.
+							</td>
+							<td>
+								<code>guard</code>
+								caps dollars per session ($5 warn, $15 stop by default) and
+								stops loops on Claude Code. Its source has no window or quota
+								logic.
+							</td>
+						</tr>
+						<tr>
+							<td>Subagent budgets before the spend</td>
+							<td>
+								Shows what that kind of subagent has cost you before a new one
+								starts, lets you budget subagents per window, cap starts per
+								type, and holds a duplicate spawn.
+							</td>
+							<td>Subagent cost is reported after the fact.</td>
+						</tr>
+						<tr>
+							<td>Subagent model pinning</td>
+							<td>
+								Runs a subagent type on a model you choose, and moves new Claude
+								subagents to Sonnet while a window is tight.
+							</td>
+							<td>
+								<code>optimize</code>
+								can flag fast mode on subagent calls. No model pinning found.
+							</td>
+						</tr>
+						<tr>
+							<td>Cold-cache warning</td>
+							<td>
+								Tells you what the next message costs after 5 idle minutes and
+								holds it once after 60.
+							</td>
+							<td>
+								Cache hit rate per session and Optimize findings on cache use,
+								after the fact.
+							</td>
+						</tr>
+						<tr>
+							<td>Phone and chat alerts</td>
+							<td>
+								Sends notifications to your phone (ntfy) or a Slack or Discord
+								webhook, and flags when the limit itself changes by 15% or more.
+							</td>
+							<td>No phone or webhook delivery found.</td>
+						</tr>
+						<tr>
+							<td>Daily pacing and after-reset jobs</td>
+							<td>
+								<code>today 6% left</code>
+								for weekly windows, an optional hold when today's share is used,
+								and <code>after-reset</code> to run a command once the window
+								resets.
+							</td>
+							<td>No equivalent found.</td>
+						</tr>
+						<tr>
+							<td>Large tool-output notice</td>
+							<td>
+								Flags a single tool result of about 20k tokens or more as it
+								happens and suggests what to ask for next time.
+							</td>
+							<td>
+								<code>context</code>
+								and session analysis show what filled the window, after the
+								fact.
+							</td>
+						</tr>
+						<tr>
+							<td>Auto-memory audit</td>
+							<td>
+								Checks how much of <code>MEMORY.md</code> Claude Code actually
+								loads, finds broken links and orphaned notes, and splits
+								oversized files.
+							</td>
+							<td>
+								<code>optimize</code>
+								flags oversized <code>CLAUDE.md</code>
+								files. No <code>MEMORY.md</code> audit found.
+							</td>
+						</tr>
+						<tr>
+							<td>Repository optimizer</td>
+							<td>
+								Opt-in: learns working check commands, prunes unused built-in
+								capabilities and MCP servers per repository, and builds a
+								bounded source map.
+							</td>
+							<td>
+								<code>optimize</code>
+								covers config waste, not these per repository controls.
+							</td>
+						</tr>
+						<tr>
+							<td>Status line that wraps yours</td>
+							<td>
+								Keeps your existing status line and adds the forecast under it.
+							</td>
+							<td><code>guard --statusline</code> shows session cost.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -349,10 +406,10 @@
 					Limitcast's three.
 				</li>
 				<li>
-					<strong>Interfaces.</strong>
+					<strong>Always in view.</strong>
 					A desktop app, menu bar and tray, a Capacity Dock, a GNOME panel, a VS
-					Code extension, a web dashboard and an MCP server. Limitcast is a
-					terminal tool plus a local HTML report.
+					Code extension, a web dashboard and an MCP server keep quota and spend
+					on screen. Limitcast is a terminal tool plus a local HTML report.
 				</li>
 				<li>
 					<strong>Spend analytics.</strong>
@@ -402,7 +459,9 @@ limitcast status</code></pre>
 					>
 					·
 					<a href="/guide/">Feature guide</a>
-					· <a href="/blog/">Blog</a> ·
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
 					<a href="mailto:support@limitcast.dev">Support</a>
 				</p>
 				limitcast is an independent tool and is not affiliated with Anthropic or
