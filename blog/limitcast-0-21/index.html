@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast 0.21.0: a status-bar line, a session dollar cap, usage export and an MCP server</title>
+		<meta name="description" content="Limitcast 0.21.0 adds status --line, a dollar cap per Claude Code session, report --json and --csv, an opt-in MCP server and Gemini CLI token reports.">
+		<link rel="canonical" href="https://limitcast.dev/blog/limitcast-0-21/">
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta property="og:url" content="https://limitcast.dev/blog/limitcast-0-21/">
+		<meta property="og:title" content="Limitcast 0.21.0: a status-bar line, a session dollar cap, usage export and an MCP server">
+		<meta
+			property="og:description"
+      content="Limitcast 0.21.0 adds status --line, a dollar cap per Claude Code session, report --json and --csv, an opt-in MCP server and Gemini CLI token reports."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-12-03">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast 0.21.0: a status-bar line, a session dollar cap, usage export and an MCP server",
+      "datePublished": "2026-12-03",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/limitcast-0-21/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+			<article>
+        <h1>Limitcast 0.21.0: a status-bar line, a session dollar cap, usage export and an MCP server</h1>
+        <p class="byline">Sam Stull · 3 December 2026</p>
+
+<p class="answer">
+  <strong>Limitcast 0.21.0 is available on npm.</strong>
+  It puts the forecast in a status bar or prompt, adds a dollar cap per Claude Code session, exports usage as JSON or CSV, adds an opt-in read-only MCP server, and reads Gemini CLI chat logs in <code>report</code>. It also adds ways to see what changed after an upgrade, with no tracking.
+</p>
+<p>
+  All features remain free under the MIT License. Limitcast runs locally on macOS, Linux and Windows with <strong>Node.js 22 or later</strong>. The Claude Code, Codex and Grok plugins have been updated to 0.21.0.
+</p>
+
+<h2 id="status-line">The forecast in a status bar or prompt</h2>
+<p>
+  <code>limitcast status --line</code> prints the forecast as one short line, for example <code>5h 42% · 7d 18%</code>, with a warning when a window is on course to run out. It makes no network request, so it is cheap enough for a tmux bar or a shell prompt. <code>limitcast status --watch</code> redraws the full table every few seconds in a spare pane.
+</p>
+<p>
+  The setup for tmux, zsh, Raycast and SwiftBar is in <a href="https://github.com/SamStull9007/limitcast/blob/main/docs/status-bar.md">docs/status-bar.md</a>.
+</p>
+
+<h2 id="session-cap">A dollar cap per Claude Code session</h2>
+<p>
+  <code>limitcast budget session 5</code> sets a cap of five dollars on one Claude Code session, counting the session and its subagents. You get a notice at 80% of the cap. At the cap, your next message is held once (send it again to go ahead) and new subagents are held until you raise the cap. The hold repeats at each whole multiple of the cap. <code>limitcast budget session off</code> removes it.
+</p>
+<p>
+  The figures are API-equivalent list prices, which is what the same tokens would cost on the API. They are not your bill on a subscription. A model with no list price is not counted, and the message says so. The cap works in Claude Code only.
+</p>
+
+<h2 id="export">Usage as rows for scripts and spreadsheets</h2>
+<p>
+  <code>limitcast report --json</code> and <code>--csv</code> write one row per day, tool, project and model, with sessions, calls, tokens and API-equivalent dollars. A model with no list price gets <code>null</code> dollars rather than 0. In the CSV, a cell that starts with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> is defused so a spreadsheet does not run it as a formula.
+</p>
+
+<h2 id="mcp">An opt-in MCP server so an agent can check its own window</h2>
+<p>
+  <code>limitcast mcp</code> starts a read-only MCP server with two tools, <code>limitcast_status</code> and <code>limitcast_report</code>. An agent can ask how much of its window is left before it spawns subagents.
+</p>
+<p>
+  It is off by default and not part of the plugins. Every tool an MCP server lists is added to each session's starting context, and these two come to about 250 tokens, so you should choose to pay that. Setup is in <a href="https://github.com/SamStull9007/limitcast/blob/main/docs/mcp.md">docs/mcp.md</a>.
+</p>
+
+<h2 id="gemini">Gemini CLI in the report</h2>
+<p>
+  <code>limitcast report</code> now reads Gemini CLI chat logs and shows token counts by day, project and model. The dollars show <code>-</code> because Limitcast has no list price for those models, and there is no forecast or guard for Gemini CLI.
+</p>
+
+<h2 id="updates">Seeing what changed, without tracking anyone</h2>
+<p>
+  <code>limitcast whatsnew</code> shows the release notes since the version you last saw. It reads the changelog that now ships inside the package, and <code>status</code> and <code>doctor</code> mention it once after an upgrade. It makes no network request.
+</p>
+<p>
+  <code>limitcast update-check on</code> turns on a daily look at npm for a newer version. It is off by default. When it is on, it makes one GET of <code>https://registry.npmjs.org/limitcast/latest</code> at most once a day and sends nothing about you or your usage. It is the fourth optional feature that uses the network, and the README lists all four. Limitcast has no list of its users and no telemetry, so releases still reach people through npm, GitHub release notifications, the Homebrew tap and plugin updates.
+</p>
+
+<h2 id="fix">A crash fixed</h2>
+<p>
+  <code>results</code>, <code>report</code> and <code>doctor</code> no longer crash on a symlink to a transcript that no longer exists. Claude Code can leave one under <code>subagents/</code>.
+</p>
+
+<h2 id="upgrade">Upgrade</h2>
+<pre>npm install -g limitcast
+brew upgrade limitcast</pre>
+<p>
+  The full list of changes is in the <a href="https://github.com/SamStull9007/limitcast/releases/tag/v0.21.0">v0.21.0 release notes</a>.
+</p>
+
+        <div class="cta">
+					<p>
+          limitcast forecasts when each Claude Code, Codex and Grok window runs out, and holds runaway subagents before they burn the rest of it. It is free and MIT licensed.
+        </p>
+					<p>
+						<a href="/">See what limitcast does</a>
+						· <a href="/blog/">More posts</a> ·
+						<a href="/blog/claude-code-usage-limits/"
+							>How the 5-hour and weekly limits work</a
+						>
+					</p>
+				</div>
+      </article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
