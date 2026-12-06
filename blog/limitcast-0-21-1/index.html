@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast 0.21.1: no crash on a read-only home, old paid-tier code removed</title>
+		<meta name="description" content="Limitcast 0.21.1 stops status and doctor crashing when the state folder is read-only, and removes the retired paid-tier code from the package.">
+		<link rel="canonical" href="https://limitcast.dev/blog/limitcast-0-21-1/">
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta property="og:url" content="https://limitcast.dev/blog/limitcast-0-21-1/">
+		<meta property="og:title" content="Limitcast 0.21.1: no crash on a read-only home, old paid-tier code removed">
+		<meta
+			property="og:description"
+      content="Limitcast 0.21.1 stops status and doctor crashing when the state folder is read-only, and removes the retired paid-tier code from the package."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-12-06">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast 0.21.1: no crash on a read-only home, old paid-tier code removed",
+      "datePublished": "2026-12-06",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/limitcast-0-21-1/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+			<article>
+        <h1>Limitcast 0.21.1: no crash on a read-only home, old paid-tier code removed</h1>
+        <p class="byline">Sam Stull · 6 December 2026</p>
+
+<p class="answer"><b>Limitcast 0.21.1 is a small fix release.</b> <code>limitcast status</code> and <code>limitcast doctor</code> no longer crash with a stack trace when the state folder cannot be written, and the retired paid-tier code is gone from the package.</p>
+
+<h2 id="crash">The crash on a read-only home</h2>
+
+<p>On a read-only home directory, such as a locked-down container, <code>status</code> and <code>doctor</code> printed a stack trace and exited 1. Two writes were not guarded:</p>
+
+<ul>
+<li>The one-time "what changed" note that <code>status</code> and <code>doctor</code> show after an upgrade, which 0.21.0 added. It tried to remember that you had seen it.</li>
+<li>The health file that <code>doctor</code> saves.</li>
+</ul>
+
+<p>Both writes now fail quietly. <code>status</code> exits 0 with no error output, and <code>doctor</code> prints its checks. If the "what changed" note cannot be remembered, it stays quiet instead of repeating on every run. Two new tests cover a state folder that cannot be written.</p>
+
+<h2 id="pro">Retired paid-tier code removed</h2>
+
+<p>Limitcast has been free and MIT licensed since 0.15.0. The license, Polar and pilot modules and the "Pro would have…" lines in the reports were left over from the paid tier, so I deleted them from the package. <code>limitcast license</code>, <code>trial</code>, <code>activate</code> and <code>deactivate</code> print the same free-and-open-source message as before.</p>
+
+<h2 id="upgrade">Upgrade</h2>
+
+<pre><code>npm install -g limitcast
+limitcast whatsnew</code></pre>
+
+<p>With Homebrew, run <code>brew upgrade limitcast</code>, then <code>limitcast doctor --fix</code> if <code>doctor</code> says the hook launcher moved. Claude Code, Codex and Grok plugin users should update the limitcast plugin and restart the tool. The <a href="/blog/limitcast-0-21/">0.21.0 post</a> covers the features from the release before this one.</p>
+
+<p>Full notes are in the <a href="https://github.com/SamStull9007/limitcast/releases/tag/v0.21.1">GitHub release</a>.</p>
+
+        <div class="cta">
+					<p>
+          limitcast forecasts when each Claude Code, Codex and Grok window runs out, and holds runaway subagents before they burn the rest of it. It is free and MIT licensed.
+        </p>
+					<p>
+						<a href="/">See what limitcast does</a>
+						· <a href="/blog/">More posts</a> ·
+						<a href="/blog/claude-code-usage-limits/"
+							>How the 5-hour and weekly limits work</a
+						>
+					</p>
+				</div>
+      </article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
