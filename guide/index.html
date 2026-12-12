@@ -1136,9 +1136,10 @@ Will run at 17:00 (after the claude 5h reset), in the background.</pre>
 					<li>
 						New in 0.17. <code>limitcast grok-usage on</code> shows Grok's real
 						weekly percentage instead. About every 5 minutes limitcast reads the
-						login Grok keeps in <code>~/.grok/auth.json</code> and asks grok.com
-						for your billing cycle. The login goes only to grok.com (redirects
-						are refused) and is never stored or logged. The readings feed
+						login Grok keeps in <code>~/.grok/auth.json</code>. As of 0.22.1, a
+						Cursor login is sent only to api2.cursor.sh, and an xAI login is
+						sent only to grok.com. Redirects are refused, and the login is never
+						stored or logged. The readings feed
 						<code>status</code>, Grok's status line, the guard and
 						<code>doctor</code>, and a weekly dollar cap steps aside for them.
 						<code>limitcast grok-usage off</code>
@@ -1227,9 +1228,10 @@ Will run at 17:00 (after the claude 5h reset), in the background.</pre>
 				</li>
 				<li>
 					Grok's weekly usage is off by default. When enabled with
-					<code>limitcast grok-usage on</code>, the login in
+					<code>limitcast grok-usage on</code>, a Cursor login in
 					<code>~/.grok/auth.json</code>
-					is sent to grok.com, and nowhere else, to ask for your usage.
+					is sent only to api2.cursor.sh, and an xAI login only to grok.com.
+					The login is never stored or logged.
 				</li>
 				<li>
 					Optional optimizer model learning/judging is off by default. It uses

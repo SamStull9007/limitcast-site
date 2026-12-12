@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast weekly update, Dec 12 — Grok's weekly percent from a Cursor login</title>
+		<meta
+			name="description"
+			content="Limitcast 0.22.1 asks Cursor for Grok's included weekly percent when the login is a Cursor session. The package is on npm. GitHub Releases and Homebrew still install 0.22.0."
+		>
+		<link
+			rel="canonical"
+			href="https://limitcast.dev/blog/weekly-update-2026-12-12/"
+		>
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta
+			property="og:url"
+			content="https://limitcast.dev/blog/weekly-update-2026-12-12/"
+		>
+		<meta
+			property="og:title"
+			content="Limitcast weekly update, Dec 12 — Grok's weekly percent from a Cursor login"
+		>
+		<meta
+			property="og:description"
+			content="Limitcast 0.22.1 asks Cursor for Grok's included weekly percent when the login is a Cursor session. The package is on npm. GitHub Releases and Homebrew still install 0.22.0."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-12-12">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast weekly update, Dec 12 — Grok's weekly percent from a Cursor login",
+      "datePublished": "2026-12-12",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/weekly-update-2026-12-12/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+			<article>
+				<h1>Limitcast weekly update, Dec 12 — Grok's weekly percent from a Cursor login</h1>
+
+				<p class="byline">Sam Stull · 12 December 2026</p>
+
+				<p class="answer">
+					Limitcast 0.22.1 is on npm. If Grok is signed in through Cursor,
+					<code>limitcast grok-usage</code> asks Cursor for the included weekly
+					percent. grok.com does not accept that login. An xAI login still goes
+					only to grok.com. GitHub Releases and Homebrew still install 0.22.0.
+				</p>
+
+				<h2 id="what-changed">What changed</h2>
+
+				<p>
+					The published package matches
+					<a href="https://github.com/SamStull9007/limitcast/commit/1be820e12fbb850de861a2cf88f942aab7a6fa5c">commit 1be820e</a>.
+					All 55 files in the npm tarball match that commit. All eleven CI jobs
+					passed on it: lint, security, and the nine test jobs for Node.js 22,
+					24, and 26 on macOS, Ubuntu, and Windows. The release-notes commit
+					before that formatting fix failed its lint job, so the package that
+					shipped is the later commit.
+				</p>
+
+				<p>
+					A Cursor login in <code>~/.grok/auth.json</code> is sent only to
+					api2.cursor.sh. That is the <code>cursor::session</code> entry, or a
+					login whose issuer is cursor.com. Redirects are refused. The login is
+					not stored or logged. An xAI login is still sent only to grok.com.
+					The feature stays off until you run
+					<code>limitcast grok-usage on</code>, and then it asks about every
+					five minutes.
+				</p>
+
+				<p>
+					The same package opens the local dashboard's full report as its own
+					view. The report stays hidden until you choose Full report. The
+					0.22.1 changelog line covers the Cursor login.
+				</p>
+
+				<h2 id="example">What the checks showed</h2>
+
+				<p>
+					Both checks are synthetic. Neither used a real login or a live
+					network call.
+				</p>
+
+				<p>
+					The published 0.22.1 command, in a temporary home that had a Grok
+					config file and no login file, printed:
+				</p>
+
+				<pre><code>Grok weekly usage is on. About every 5 minutes limitcast reads the login Grok keeps in ~/.grok/auth.json. A Cursor login is sent only to api2.cursor.sh; otherwise the xAI login is sent only to grok.com. It is never stored or logged. Turn it off: limitcast grok-usage off
+Grok usage unavailable: no Grok login found: run `grok login`</code></pre>
+
+				<p>The command exited 1, because the login file was missing.</p>
+
+				<p>
+					The quota test in that same source used a fake Cursor login and a
+					fake Cursor reply:
+				</p>
+
+				<pre><code>requests to api2.cursor.sh    1
+requests to grok.com          0
+redirects                     refused
+login stored in the reading   no
+included percent              25.4, labeled Weekly</code></pre>
+
+				<p>
+					This checks where the login is sent. It does not show your usage,
+					and it does not show that a guard will hold a spawn.
+				</p>
+
+				<h2 id="try-it">Read the weekly percent</h2>
+
+				<p>
+					On Node.js 22 or later, install 0.22.1 from npm and turn the reading
+					on. It stays off until you do. Use it when Grok is signed in through
+					Cursor and the weekly percent is missing because grok.com rejected
+					that login.
+				</p>
+
+				<pre><code>npm install -g limitcast@0.22.1
+limitcast grok-usage on</code></pre>
+
+				<p>
+					<code>brew upgrade limitcast</code> still installs 0.22.0. The
+					Homebrew formula downloads the v0.22.0 GitHub release, and there is
+					no v0.22.1 tag.
+				</p>
+
+				<p>
+					Readings then feed <code>status</code>, the Grok status line, the
+					guard, and <code>doctor</code>. A weekly dollar cap steps aside for
+					them. Turning this on does not install the guard. A reading is not
+					proof that a new subagent will be held.
+				</p>
+
+				<h2 id="question">Should a refused Cursor login try grok.com?</h2>
+
+				<p>
+					When a Cursor login is present and Cursor refuses it,
+					<code>grok-usage</code> stops and does not try an xAI login in the
+					same file. An expired Cursor login does fall through to the xAI
+					login. Should a refusal from Cursor try the xAI login, or keep
+					stopping so you sign in again in Cursor?
+				</p>
+
+				<div class="cta">
+					<p>
+						<a href="https://github.com/SamStull9007/limitcast/discussions/18">GitHub announcement</a>
+						·
+						<a href="https://www.npmjs.com/package/limitcast/v/0.22.1">npm 0.22.1</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/commit/1be820e12fbb850de861a2cf88f942aab7a6fa5c">source commit</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/releases/tag/v0.22.0">GitHub Releases, still 0.22.0</a>
+					</p>
+				</div>
+			</article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>

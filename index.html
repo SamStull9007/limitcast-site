@@ -74,7 +74,7 @@
       "name": "Does it send my code or prompts anywhere?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Limitcast reads usage and session logs locally, needs no license key or payment-service connection, and does not upload code or prompts. Optional phone or webhook notifications send notification text to the service you configure; they are off by default. Grok's weekly usage is also off by default; when you turn it on, your Grok login goes to grok.com, and nowhere else, to ask for your usage. Optional optimizer model learning/judging uses your authenticated Codex CLI, sends only allowlisted check commands, counts and hashed identities, and consumes your Codex allowance. It is off by default. An optional update check, off until you turn it on with limitcast update-check on, asks registry.npmjs.org once a day for the latest published version and sends nothing about you or your usage."
+        "text": "Limitcast reads usage and session logs locally, needs no license key or payment-service connection, and does not upload code or prompts. Optional phone or webhook notifications send notification text to the service you configure; they are off by default. Grok's weekly usage is also off by default; when you turn it on, a Cursor login is sent only to api2.cursor.sh and an xAI login only to grok.com. The login is never stored or logged. Optional optimizer model learning/judging uses your authenticated Codex CLI, sends only allowlisted check commands, counts and hashed identities, and consumes your Codex allowance. It is off by default. An optional update check, off until you turn it on with limitcast update-check on, asks registry.npmjs.org once a day for the latest published version and sends nothing about you or your usage."
       }
     },
     {
@@ -798,10 +798,11 @@ Over 150 lines or 24 KB (1): api-conventions.md (312 lines, 31 KB)</pre>
 								<b>New in 0.17:</b>
 								<code>limitcast grok-usage on</code>
 								shows Grok's real weekly percentage. About every 5 minutes
-								limitcast asks grok.com for your billing cycle with the login
-								Grok already keeps in <code>~/.grok/auth.json</code>. It is off
-								by default, because it uses your Grok login: the login goes only
-								to grok.com and is never stored or logged.
+								limitcast reads the login in <code>~/.grok/auth.json</code>.
+								As of 0.22.1, a Cursor login is sent only to api2.cursor.sh,
+								and an xAI login is sent only to grok.com. It is off by
+								default. Redirects are refused, and the login is never stored
+								or logged.
 								<code>status</code>, Grok's status line and the guard then
 								forecast the weekly window like the Claude and Codex ones.
 							</p>
@@ -1351,9 +1352,10 @@ limitcast install          # backs up settings and adds the recorder</pre>
 						Limitcast reads usage and session logs locally, needs no license key
 						or payment-service connection, and does not upload code or prompts.
 						Optional phone or webhook notifications send notification text to
-						the service you configure; they are off by default. Grok's weekly
-						usage is also off by default; when you turn it on, your Grok login
-						goes to grok.com, and nowhere else, to ask for your usage. Optional
+						the service you configure; they are off by default. 						Grok's weekly
+						usage is also off by default; when you turn it on, a Cursor login
+						is sent only to api2.cursor.sh and an xAI login only to grok.com.
+						The login is never stored or logged. Optional
 						optimizer model learning/judging uses your authenticated Codex CLI,
 						sends only allowlisted check commands, counts and hashed identities,
 						and consumes your Codex allowance. It is off by default. An optional
