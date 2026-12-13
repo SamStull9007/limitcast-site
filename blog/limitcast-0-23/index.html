@@ -6,7 +6,7 @@
 		<title>Limitcast 0.23.0: hold the large calls, let the short reads through</title>
 		<meta
 			name="description"
-			content="Limitcast 0.23.0 lets a short Read through and holds a large HubSpot search, a cold resume, a long paste, and a long subagent run. Homebrew installs 0.22.0."
+			content="Limitcast 0.23.0 lets a short Read through and holds a large HubSpot search, a cold resume, a long paste, and a long subagent run. Homebrew installs 0.23.0."
 		>
 		<link
 			rel="canonical"
@@ -25,19 +25,21 @@
 		>
 		<meta
 			property="og:description"
-			content="Limitcast 0.23.0 lets a short Read through and holds a large HubSpot search, a cold resume, a long paste, and a long subagent run. Homebrew installs 0.22.0."
+			content="Limitcast 0.23.0 lets a short Read through and holds a large HubSpot search, a cold resume, a long paste, and a long subagent run. Homebrew installs 0.23.0."
 		>
 		<meta property="og:image" content="https://limitcast.dev/og.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
 		<meta name="twitter:card" content="summary_large_image">
 		<meta property="article:published_time" content="2026-12-12">
+		<meta property="article:modified_time" content="2026-12-13">
 		<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Limitcast 0.23.0: hold the large calls, let the short reads through",
       "datePublished": "2026-12-12",
+      "dateModified": "2026-12-13",
       "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
       "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
       "image": "https://limitcast.dev/og.png",
@@ -86,8 +88,8 @@
 					<b>Limitcast 0.23.0 holds the calls that spend the window.</b>
 					A Read of a file that already fits still goes through. A large HubSpot
 					search, a cold resume, a long paste, and a long subagent run can be
-					held before they spend the window. The package is on npm and
-					GitHub. Homebrew still installs 0.22.0.
+					held before they spend the window. The package is on npm,
+					GitHub, and Homebrew.
 				</p>
 
 				<h2 id="reads">Short reads</h2>
@@ -191,6 +193,7 @@
 				</p>
 
 				<pre><code>npm install -g limitcast@0.23.0
+brew upgrade limitcast
 limitcast whatsnew
 limitcast install --guard
 limitcast install --alerts</code></pre>
@@ -201,8 +204,8 @@ limitcast install --alerts</code></pre>
 				</p>
 
 				<p>
-					<code>brew upgrade limitcast</code> still installs 0.22.0. The
-					Homebrew formula still downloads the v0.22.0 GitHub release.
+					<code>brew upgrade limitcast</code> installs 0.23.0. The Homebrew
+					formula downloads the v0.23.0 GitHub release.
 				</p>
 
 				<p>
