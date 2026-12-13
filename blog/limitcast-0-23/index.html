@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast 0.23.0: hold the large calls, let the short reads through</title>
+		<meta
+			name="description"
+			content="Limitcast 0.23.0 lets a short Read through and holds a large HubSpot search, a cold resume, a long paste, and a long subagent run. Homebrew installs 0.22.0."
+		>
+		<link
+			rel="canonical"
+			href="https://limitcast.dev/blog/limitcast-0-23/"
+		>
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta
+			property="og:url"
+			content="https://limitcast.dev/blog/limitcast-0-23/"
+		>
+		<meta
+			property="og:title"
+			content="Limitcast 0.23.0: hold the large calls, let the short reads through"
+		>
+		<meta
+			property="og:description"
+			content="Limitcast 0.23.0 lets a short Read through and holds a large HubSpot search, a cold resume, a long paste, and a long subagent run. Homebrew installs 0.22.0."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-12-12">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast 0.23.0: hold the large calls, let the short reads through",
+      "datePublished": "2026-12-12",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/limitcast-0-23/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+						<article>
+				<h1>Limitcast 0.23.0: hold the large calls, let the short reads through</h1>
+
+				<p class="byline">Sam Stull · 12 December 2026</p>
+
+				<p class="answer">
+					<b>Limitcast 0.23.0 holds the calls that spend the window.</b>
+					A Read of a file that already fits still goes through. A large HubSpot
+					search, a cold resume, a long paste, and a long subagent run can be
+					held before they spend the window. The package is on npm. GitHub
+					Releases and Homebrew still install 0.22.0.
+				</p>
+
+				<h2 id="reads">Short reads</h2>
+
+				<p>
+					When earlier Read results were large, Limitcast held every Read that
+					set no limit. 0.23.0 allows the call when the file already fits: at
+					most 400 lines, and a small token estimate. A file under about 2,000
+					tokens by size is allowed without reading it line by line. A missing
+					file, or a file past that cap, is still held. Pass offset and limit,
+					then retry. <code>LIMITCAST_ALLOW=1</code> runs the call as written.
+				</p>
+
+				<h2 id="search">HubSpot search pages</h2>
+
+				<p>
+					This covers HubSpot tools named <code>query_crm_data</code>, and
+					tools whose names start with <code>search_</code>, after that
+					server's recent results are large. Large means at least three calls,
+					and either about 5,000 tokens a call or 200,000 tokens in total. A
+					page limit of 100 or fewer is left alone. A missing limit is held. A
+					limit above 100 is lowered to 100. On Codex that oversized limit is
+					held instead of rewritten, and the message names 100. Every other MCP
+					tool is left untouched. A field named limit on any other tool is not
+					a page size, so Limitcast does not change it.
+				</p>
+
+				<h2 id="images">Codex images</h2>
+
+				<p>
+					<code>view_image</code> is held before it runs when its recent
+					results are large, on that same three-call rule. Attach a smaller
+					image. There is no rewrite from the file size, because image tokens
+					are not the file size. <code>limitcast install --alerts</code> adds
+					that one matcher. Codex asks you to approve the new hook.
+				</p>
+
+				<h2 id="messages">Long pastes and cold resumes</h2>
+
+				<p>
+					A user message of about 30,000 tokens or more is held once. Send it
+					again to go ahead. Point at the file instead of pasting it. Messages
+					that start with an angle bracket, and <code>/compact</code> or
+					<code>/clear</code>, are left alone.
+				</p>
+
+				<p>
+					A cold Claude resume is a session that has sat idle for 60 minutes
+					(the <code>LIMITCAST_CACHE_MINUTES</code> default) and whose next
+					message re-sends 100,000 tokens or more. That message was already
+					held once. 0.23.0 holds it a second time when the same context is
+					still being re-sent. The third send goes through. A new model call
+					starts the count over. Run <code>/compact</code> before that third
+					send if you want the next message to be smaller.
+				</p>
+
+				<h2 id="grok">Grok past the dollar cap</h2>
+
+				<p>
+					On Grok, the next message is held once when this session, or the
+					current 5-hour window, is past the cap from
+					<code>limitcast budget grok</code>. With no cap set, the check does
+					nothing. Send the message again to go ahead. The hold tells you to
+					start a fresh session so the transcript stops being re-sent.
+					<code>limitcast install --guard</code> adds that prompt check.
+					Restart Grok so the hook loads.
+				</p>
+
+				<h2 id="runs">A cap on one subagent run</h2>
+
+				<p>
+					<code>limitcast budget run</code> takes a token count from 1,000 to
+					50,000,000. Once a Claude Code subagent's own transcript passes that
+					many new tokens, its next tool call is held. The command is off until
+					you set it. <code>limitcast budget run off</code> clears it.
+					<code>install --guard</code> adds the <code>run-budget</code> hook,
+					which checks every tool in that subagent. Read and Grep are also
+					checked by the Read and Grep limit. Grok subagent paths are not covered.
+					The parent session is not stopped.
+				</p>
+
+				<h2 id="jobs">Headless jobs</h2>
+
+				<p>
+					<code>limitcast jobs lean</code> prints a launch line with hooks off
+					for the three heaviest headless jobs. That flag keeps the claude.ai
+					connectors. It saves each job's latest start size.
+					<code>limitcast jobs lean --check</code> compares the next start with
+					that baseline and does not overwrite it. The command prints the line.
+					It does not edit the scheduled job.
+				</p>
+
+				<h2 id="upgrade">Upgrade</h2>
+
+				<p>
+					0.23.0 includes 0.22.1. The
+					<a href="/blog/weekly-update-2026-12-12/">Dec 12 weekly update</a>
+					covers the Cursor login for <code>grok-usage</code>. The
+					<a href="/blog/limitcast-0-22/">0.22.0 post</a> covers the menu-bar
+					dashboard.
+				</p>
+
+				<pre><code>npm install -g limitcast@0.23.0
+limitcast whatsnew
+limitcast install --guard
+limitcast install --alerts</code></pre>
+
+				<p>
+					Restart Claude Code, Codex, and Grok so the new hooks load. Codex
+					asks you to approve them. Node.js 22 or later is required.
+				</p>
+
+				<p>
+					<code>brew upgrade limitcast</code> still installs 0.22.0. The
+					Homebrew formula downloads the v0.22.0 GitHub release, and there is
+					no v0.23.0 tag.
+				</p>
+
+				<p>
+					The published package is
+					<a href="https://github.com/SamStull9007/limitcast/commit/cdab31539c75b83c130fb34aa76ec8da6946fd56">commit cdab315</a>.
+					The npm tarball shasum is
+					<code>25b967e5ea0bf65248d6f04bd3ee19563fff7c37</code>.
+					All eleven CI jobs passed on that commit.
+				</p>
+
+				<div class="cta">
+					<p>
+						limitcast forecasts when each Claude Code, Codex and Grok window
+						runs out, and holds runaway subagents before they burn the rest of
+						it. It is free and MIT licensed.
+					</p>
+					<p>
+						<a href="https://www.npmjs.com/package/limitcast/v/0.23.0">npm 0.23.0</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/commit/cdab31539c75b83c130fb34aa76ec8da6946fd56">source commit</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/blob/cdab31539c75b83c130fb34aa76ec8da6946fd56/CHANGELOG.md">changelog</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/releases/tag/v0.22.0">GitHub Releases, still 0.22.0</a>
+					</p>
+					<p>
+						<a href="/">See what limitcast does</a>
+						· <a href="/blog/">More posts</a> ·
+						<a href="/blog/claude-code-usage-limits/">How the 5-hour and weekly limits work</a>
+					</p>
+				</div>
+			</article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
