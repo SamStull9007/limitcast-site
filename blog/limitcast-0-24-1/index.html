@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast 0.24.1: HubSpot pages and Grok Build usage</title>
+		<meta
+			name="description"
+			content="Limitcast 0.24.1 runs the HubSpot page-100 cap and reads Grok Build usage ledgers. npm, GitHub, and Homebrew install 0.24.1."
+		>
+		<link
+			rel="canonical"
+			href="https://limitcast.dev/blog/limitcast-0-24-1/"
+		>
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta
+			property="og:url"
+			content="https://limitcast.dev/blog/limitcast-0-24-1/"
+		>
+		<meta
+			property="og:title"
+			content="Limitcast 0.24.1: HubSpot pages and Grok Build usage"
+		>
+		<meta
+			property="og:description"
+			content="Limitcast 0.24.1 runs the HubSpot page-100 cap and reads Grok Build usage ledgers. npm, GitHub, and Homebrew install 0.24.1."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-12-17">
+		<meta property="article:modified_time" content="2026-12-17">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast 0.24.1: HubSpot pages and Grok Build usage",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/limitcast-0-24-1/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+						<article>
+				<h1>Limitcast 0.24.1: HubSpot pages and Grok Build usage</h1>
+
+				<p class="byline">Sam Stull · 17 December 2026</p>
+
+				<p class="answer">
+					<b>Limitcast 0.24.1 makes two existing controls actually see the work.</b>
+					HubSpot search and query now hit the page-100 cap from 0.23.0.
+					<code>report --why --src grok</code> reads Grok Build ledgers, not
+					only the CLI tree. The package is on npm, GitHub, and Homebrew.
+				</p>
+
+				<h2 id="hubspot">HubSpot pages</h2>
+
+				<p>
+					0.23.0 already held or lowered HubSpot
+					<code>query_crm_data</code> and tools whose names start with
+					<code>search_</code> when recent results were large. The live
+					PreToolUse matcher was still <code>Read|Grep</code>, so that cap
+					never ran. 0.24.1 adds those HubSpot names to the matcher.
+					<code>limitcast install --alerts</code> or
+					<code>limitcast doctor --fix</code> upgrades an existing
+					<code>Read|Grep</code> matcher. Every other MCP tool is still left
+					untouched. A field named limit on any other tool is not a page
+					size, so Limitcast does not change it.
+				</p>
+
+				<h2 id="grok">Grok Build ledgers</h2>
+
+				<p>
+					Grok CLI writes
+					<code>~/.grok/sessions/&lt;project&gt;/&lt;id&gt;/usage.json</code>.
+					Grok Build and Cursor write the same turn shape at
+					<code>~/.grok/agent-host/sessions/&lt;id&gt;/usage.json</code>.
+					<code>report --why --src grok</code> now reads both. The weekly
+					percent from <code>limitcast grok-usage</code> is unchanged. A Grok
+					record is still a turn, not one model call, and it does not name
+					the tool that added the tokens.
+				</p>
+
+				<h2 id="upgrade">Upgrade</h2>
+
+				<pre><code>npm install -g limitcast@0.24.1
+brew upgrade limitcast
+limitcast whatsnew
+limitcast doctor --fix</code></pre>
+
+				<p>
+					<code>brew upgrade limitcast</code> installs 0.24.1. The Homebrew
+					formula downloads the v0.24.1 GitHub release. Restart Claude Code,
+					Codex, and Grok so the new matcher loads. Codex may ask you to
+					approve the hook again. Node.js 22 or later is required. The
+					<a href="/blog/limitcast-0-24/">0.24.0 post</a> covers the menu-bar
+					summary. The
+					<a href="/blog/limitcast-0-23/">0.23.0 post</a> covers the holds on
+					large calls.
+				</p>
+
+				<p>
+					The published package is
+					<a href="https://github.com/SamStull9007/limitcast/commit/906fe5095d574536650120f73ea9c03c70f54dd0">commit 906fe50</a>.
+					The npm tarball shasum is
+					<code>e74e8357b728830a0439f249fb90a163713475f0</code>.
+					All eleven CI jobs passed on that commit.
+				</p>
+
+				<div class="cta">
+					<p>
+						limitcast forecasts when each Claude Code, Codex and Grok window
+						runs out, and holds runaway subagents before they burn the rest of
+						it. It is free and MIT licensed.
+					</p>
+					<p>
+						<a href="https://www.npmjs.com/package/limitcast/v/0.24.1">npm 0.24.1</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/commit/906fe5095d574536650120f73ea9c03c70f54dd0">source commit</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/blob/906fe5095d574536650120f73ea9c03c70f54dd0/CHANGELOG.md">changelog</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/releases/tag/v0.24.1">GitHub release</a>
+					</p>
+					<p>
+						<a href="/">See what limitcast does</a>
+						· <a href="/blog/">More posts</a> ·
+						<a href="/blog/claude-code-usage-limits/">How the 5-hour and weekly limits work</a>
+					</p>
+				</div>
+			</article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
