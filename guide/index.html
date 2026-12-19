@@ -1330,10 +1330,15 @@ Will run at 17:00 (after the claude 5h reset), in the background.</pre>
 limitcast install            <span class="dim"># free: status-line recorder</span>
 limitcast install --guard    <span class="dim"># the subagent guard, free for everyone</span>
 limitcast doctor
-limitcast results            <span class="dim"># what limitcast did for you</span></code></pre>
+limitcast results            <span class="dim"># what limitcast did for you</span>
+limitcast app                <span class="dim"># macOS: Limitcast.app, with your live percent in the menu bar</span></code></pre>
 			<p class="muted">
 				Requires Node.js 22 or later on macOS, Linux, and Windows. Windows also
-				needs Git for Windows; WSL is optional. Homebrew 7 and later asks you to
+				needs Git for Windows; WSL is optional. <code>limitcast app</code>
+				needs macOS 14 or later and the Xcode command line tools; it builds
+				the Mac app on your computer and uploads nothing, and you run it again
+				after upgrading to refresh the app. See the
+				<a href="/blog/weekly-update-2026-12-18/">Dec 18 weekly update</a>. Homebrew 7 and later asks you to
 				trust a third-party tap before installing from it, hence the
 				<code>brew trust</code>. Restart Claude Code after installing. To add
 				the slash commands, run
