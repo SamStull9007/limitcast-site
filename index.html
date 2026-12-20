@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>Claude Code &amp; Codex Usage Limits | Limitcast</title>
+		<title>Claude Code, Codex &amp; Grok usage limits | Limitcast</title>
 		<meta
 			name="description"
 			content="Forecast when Claude Code, Codex, and Grok usage limits will run out. Track reset times, trim starting context, and guard new subagents. Free and open source."
@@ -15,7 +15,7 @@
 		<meta property="og:url" content="https://limitcast.dev/">
 		<meta
 			property="og:title"
-			content="Claude Code &amp; Codex Usage Limits | Limitcast"
+			content="Claude Code, Codex &amp; Grok usage limits | Limitcast"
 		>
 		<meta
 			property="og:description"
@@ -42,6 +42,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "limitcast",
+  "softwareVersion": "0.26.3",
   "url": "https://limitcast.dev/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS, Linux, Windows",
@@ -98,7 +99,7 @@
       "name": "Does it work with Codex and Grok?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Codex: yes, forecasts, the subagent guard and the burn report, from the logs Codex already writes. Grok: yes, the burn report, a status line, the trim advisor and the subagent guard. Grok keeps no percentage used on disk, only spend, so the status line shows your 5-hour and 7-day spend; set a dollar cap (limitcast budget grok 20) and limitcast forecasts that window and the guard blocks new Grok subagents when it is on pace to run out."
+        "text": "Codex: yes, forecasts, the subagent guard and the burn report, from the logs Codex already writes. Grok: yes, the burn report, a status line, the trim advisor and the subagent guard. Grok keeps no percentage used on disk, only spend, so the status line shows your 5-hour and 7-day spend; set a dollar cap (limitcast budget grok 20) and limitcast forecasts that window and the guard blocks new Grok subagents when it is on pace to run out. Turn on grok-usage to read Grok's weekly percent from a Cursor login."
       }
     },
     {
@@ -106,7 +107,7 @@
       "name": "Is the dollar figure what I actually pay?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The dollar figure is what the same tokens would cost at the API's list prices. A Claude subscription is a flat monthly fee, so the figure is a yardstick for how much your plan covers, not a bill. limitcast prices Claude models only: tokens on other models are left out and counted separately, never as zero. The prices are in the code as of 26 October 2026, and you can change them in a small file."
+        "text": "No. The dollar figure is what the same tokens would cost at the API's list prices. A Claude subscription is a flat monthly fee, so the figure is a yardstick for how much your plan covers, not a bill. limitcast prices Claude and Grok models at API list rates: Codex and Gemini tokens without a list price are left out and counted separately, never as zero. The prices are in the code as of 26 October 2026, and you can change them in a small file."
       }
     },
     {
@@ -1164,7 +1165,7 @@ Will run at 17:00 (after the claude 5h reset), in the background. Output: ~/.loc
 							</tr>
 							<tr>
 								<td>What it is</td>
-								<td>CLI, status line and hooks</td>
+								<td>Mac app, CLI, status line and hooks</td>
 								<td>CLI reports and a status line (beta)</td>
 								<td>macOS menu bar app</td>
 								<td>Menu bar app (macOS), Linux desktop app and CLI</td>
@@ -1392,7 +1393,9 @@ limitcast install          # backs up settings and adds the recorder</pre>
 						5-hour and 7-day spend; set a dollar cap (<code
 							>limitcast budget grok 20</code
 						>) and limitcast forecasts that window and the guard blocks new Grok
-						subagents when it is on pace to run out.
+						subagents when it is on pace to run out. Turn on
+						<code>grok-usage</code> to read Grok's weekly percent from a Cursor
+						login.
 					</p>
 				</details>
 				<details>
@@ -1401,9 +1404,10 @@ limitcast install          # backs up settings and adds the recorder</pre>
 						No. The dollar figure is what the same tokens would cost at the
 						API's list prices. A Claude subscription is a flat monthly fee, so
 						the figure is a yardstick for how much your plan covers, not a bill.
-						limitcast prices Claude models only: tokens on other models are left
-						out and counted separately, never as zero. The prices are in the
-						code as of 26 October 2026, and you can change them in a small file.
+						limitcast prices Claude and Grok models at API list rates: Codex
+						and Gemini tokens without a list price are left out and counted
+						separately, never as zero. The prices are in the code as of 26
+						October 2026, and you can change them in a small file.
 					</p>
 				</details>
 				<details>
