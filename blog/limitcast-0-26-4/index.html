@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast 0.26.4: saved help is not a causal save</title>
+		<meta
+			name="description"
+			content="Limitcast 0.26.4 stops calling the starting-context drop tokens saved. Help now says it is not a causal save. npm, GitHub, and Homebrew install 0.26.4."
+		>
+		<link
+			rel="canonical"
+			href="https://limitcast.dev/blog/limitcast-0-26-4/"
+		>
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta
+			property="og:url"
+			content="https://limitcast.dev/blog/limitcast-0-26-4/"
+		>
+		<meta
+			property="og:title"
+			content="Limitcast 0.26.4: saved help is not a causal save"
+		>
+		<meta
+			property="og:description"
+			content="Limitcast 0.26.4 stops calling the starting-context drop tokens saved. Help now says it is not a causal save. npm, GitHub, and Homebrew install 0.26.4."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-12-20">
+		<meta property="article:modified_time" content="2026-12-20">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast 0.26.4: saved help is not a causal save",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/limitcast-0-26-4/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+						<article>
+				<h1>Limitcast 0.26.4: saved help is not a causal save</h1>
+
+				<p class="byline">Sam Stull · 20 December 2026</p>
+
+				<p class="answer">
+					<b>Limitcast 0.26.4 is a wording patch.</b>
+					<code>limitcast saved</code> still reports the drop in controllable
+					starting context. Its help line no longer calls that drop tokens
+					saved. The README Commands table now lists
+					<code>limitcast app</code> and <code>limitcast panel</code>. The
+					package is on npm, GitHub, and Homebrew.
+				</p>
+
+				<h2 id="saved">What saved reports</h2>
+
+				<p>
+					<code>limitcast help</code> now describes
+					<code>limitcast saved</code> as
+					<code>starting-context drop since first measured, not a causal save</code>.
+					The command still measures hooks, MCP servers, skills, agents, and
+					instruction files against the first reading. A drop is that
+					starting-context change. It is not a count of tokens the tool
+					caused you to save, and later calls can still send a large prompt.
+				</p>
+
+				<h2 id="readme">App and panel in the README</h2>
+
+				<p>
+					The README Commands table now has two macOS rows that the help
+					already listed.
+					<code>limitcast app</code> builds and installs Limitcast.app.
+					<code>limitcast panel</code> puts the compact summary in the menu
+					bar. The
+					<a href="/blog/weekly-update-2026-12-18/">18 December weekly update</a>
+					covers the Mac app, including the live percent next to the L.
+				</p>
+
+				<h2 id="upgrade">Upgrade</h2>
+
+				<pre><code>npm install -g limitcast@0.26.4
+brew upgrade limitcast
+limitcast whatsnew
+limitcast doctor --fix</code></pre>
+
+				<p>
+					<code>brew upgrade limitcast</code> installs 0.26.4. The Homebrew
+					formula downloads the v0.26.4 GitHub release. If you use the Mac
+					app, run <code>limitcast app</code> after the upgrade so the app
+					matches the command. Node.js 22 or later is required.
+				</p>
+
+				<p>
+					The published package matches
+					<a href="https://github.com/SamStull9007/limitcast/commit/f3fc4823b30d7ff94a8201e76688cc89038d9be2">commit f3fc482</a>.
+					The npm tarball shasum is
+					<code>31d23883b0e96e80e08c5588e42c021e85af2fce</code>.
+					All eleven CI jobs passed on that commit. The suite is 425 tests
+					with 0 failures.
+				</p>
+
+				<div class="cta">
+					<p>
+						limitcast forecasts when each Claude Code, Codex and Grok window
+						runs out, and holds runaway subagents before they burn the rest of
+						it. It is free and MIT licensed.
+					</p>
+					<p>
+						<a href="https://www.npmjs.com/package/limitcast/v/0.26.4">npm 0.26.4</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/commit/f3fc4823b30d7ff94a8201e76688cc89038d9be2">source commit</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/blob/f3fc4823b30d7ff94a8201e76688cc89038d9be2/CHANGELOG.md">changelog</a>
+						·
+						<a href="https://github.com/SamStull9007/limitcast/releases/tag/v0.26.4">GitHub release</a>
+					</p>
+					<p>
+						<a href="/">See what limitcast does</a>
+						· <a href="/blog/">More posts</a> ·
+						<a href="/blog/claude-code-usage-limits/">How the 5-hour and weekly limits work</a>
+					</p>
+				</div>
+			</article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
