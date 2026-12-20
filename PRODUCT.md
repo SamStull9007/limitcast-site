@@ -12,7 +12,7 @@ Developers who use Claude Code, Codex, or Grok and need to know when a usage win
 
 ## Product Purpose
 
-Limitcast is a free, MIT-licensed CLI with a status line and optional hooks. It uses local readings to forecast runout and reset times, offers an opt-in guard for new subagents, and identifies skills and MCP servers that can be trimmed. A useful first session produces a verified setup and a forecast or a concrete trim opportunity.
+Limitcast is a free, MIT-licensed Mac app and CLI with a status line and optional hooks. It uses local readings to forecast runout and reset times, offers an opt-in guard for new subagents, and identifies skills and MCP servers that can be trimmed. A useful first session produces a verified setup and a forecast or a concrete trim opportunity.
 
 ## Operating Context
 
