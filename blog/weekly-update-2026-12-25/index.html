@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast weekly update, Dec 25: saved help is not a causal save</title>
+		<meta name="description" content="Limitcast 0.26.4 stops calling a drop in starting context tokens saved. What changed this week, and a command to check your own.">
+		<link rel="canonical" href="https://limitcast.dev/blog/weekly-update-2026-12-25/">
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta property="og:url" content="https://limitcast.dev/blog/weekly-update-2026-12-25/">
+		<meta property="og:title" content="Limitcast weekly update, Dec 25: saved help is not a causal save">
+		<meta
+			property="og:description"
+      content="Limitcast 0.26.4 stops calling a drop in starting context tokens saved. What changed this week, and a command to check your own."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-12-25">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast weekly update, Dec 25: saved help is not a causal save",
+      "datePublished": "2026-12-25",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/weekly-update-2026-12-25/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+			<article>
+        <h1>Limitcast weekly update, Dec 25: saved help is not a causal save</h1>
+        <p class="byline">Sam Stull · 25 December 2026</p>
+
+<p class="answer">
+	Limitcast 0.26.4 is on npm, GitHub Releases and Homebrew. It is a wording
+	fix: the help for <code>limitcast saved</code> no longer says "tokens saved".
+</p>
+
+<h2 id="what-changed">What changed</h2>
+
+<p>
+	One small release went out since the
+	<a href="/blog/weekly-update-2026-12-18/">18 December update</a>.
+	<code>limitcast saved</code> reports how much the controllable starting
+	context has dropped since it was first measured. That drop is not a count of
+	tokens the tool saved you, and the help now says so. The README also lists
+	<code>limitcast app</code> and <code>limitcast panel</code>. The published
+	package matches
+	<a href="https://github.com/SamStull9007/limitcast/commit/f3fc4823b30d7ff94a8201e76688cc89038d9be2">commit f3fc482</a>
+	in all 63 files, and all eleven CI jobs passed on it.
+</p>
+
+<p>
+	On <code>main</code> but not in the 0.26.4 npm package: the Claude, Codex and
+	Grok plugins use the current Limitcast mark, a lime L in a usage gauge.
+</p>
+
+<h2 id="example">What the help says now</h2>
+
+<p>From <code>limitcast help</code> in the published 0.26.4 package:</p>
+
+<pre><code>limitcast saved    starting-context drop since first measured, not a causal save</code></pre>
+
+<h2 id="try-it">Check your own starting context</h2>
+
+<p>With Node.js 22 or later:</p>
+
+<pre><code>npm install -g limitcast    # or: brew upgrade limitcast
+limitcast trim
+limitcast saved</code></pre>
+
+<p>
+	<code>limitcast trim</code> shows the tokens every session loads before you
+	type, and how much of it you never use. Your setup stays as it is unless you add
+	<code>--apply</code>. <code>limitcast saved</code> then compares later readings
+	with the first one.
+</p>
+
+<h2 id="question">What would make a smaller starting context convincing?</h2>
+
+<p>
+	When the starting context drops, what would you want next to that number to
+	judge whether it helped: new tokens per message, or the share of your 5-hour
+	window?
+</p>
+
+        <div class="cta">
+					<p>
+          limitcast forecasts when each Claude Code, Codex and Grok window runs out, and holds runaway subagents before they burn the rest of it. It is free and MIT licensed.
+        </p>
+					<p>
+						<a href="/">See what limitcast does</a>
+						· <a href="/blog/">More posts</a> ·
+						<a href="/blog/claude-code-usage-limits/"
+							>How the 5-hour and weekly limits work</a
+						>
+					</p>
+				</div>
+      </article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
