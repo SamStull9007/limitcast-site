@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast 0.26.5 restores Grok Build tracking</title>
+		<meta
+			name="description"
+			content="Limitcast 0.26.5 fixes Grok Build cost tracking, shows Codex and Grok five-hour windows in the dashboard, and enforces Claude Code subagent caps."
+		>
+		<link rel="canonical" href="https://limitcast.dev/blog/limitcast-0-26-5/">
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta
+			property="og:url"
+			content="https://limitcast.dev/blog/limitcast-0-26-5/"
+		>
+		<meta
+			property="og:title"
+			content="Limitcast 0.26.5 restores Grok Build tracking"
+		>
+		<meta
+			property="og:description"
+			content="Limitcast 0.26.5 fixes Grok Build cost tracking, shows Codex and Grok five-hour windows in the dashboard, and enforces Claude Code subagent caps."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2026-12-29">
+		<meta property="article:modified_time" content="2026-12-29">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast 0.26.5 restores Grok Build tracking",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/limitcast-0-26-5/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+			<article>
+				<h1>Limitcast 0.26.5 restores Grok Build tracking</h1>
+				<p class="byline">Sam Stull · 29 December 2026</p>
+				<p class="answer">
+					Limitcast 0.26.5 reads Grok Build sessions for cost and trim
+					decisions, shows the Codex and Grok five-hour windows in the
+					dashboard, and enforces per-run caps for Claude Code subagents. The
+					patch is available on npm, GitHub, and Homebrew.
+				</p>
+
+				<h2 id="grok-build">Grok Build costs and trim decisions</h2>
+				<p>
+					The dollar budget, <code>limitcast trim --grok</code>, and
+					<code>limitcast doctor</code>
+					now read Grok Build session data. When a turn has no recorded cost,
+					Limitcast estimates it from the individual model calls. The trim
+					command keeps MCP servers enabled when usage history is missing or
+					incomplete. It also stops displaying an outdated starting-context
+					size.
+				</p>
+
+				<h2 id="subagents">Claude Code subagent caps</h2>
+				<p>
+					The <code>budget run</code> guard now finds each Claude Code
+					subagent’s own transcript and stops it when it exceeds the configured
+					cap. The <code>budget type</code> guard counts unnamed Claude Code and
+					Grok spawns toward the <code>general-purpose</code> limit, including
+					Grok Build’s <code>generalPurpose</code> type.
+				</p>
+
+				<h2 id="dashboard">Dashboard and Mac app</h2>
+				<p>
+					The dashboard shows Codex and Grok five-hour windows and dates the
+					most recent limit hits. It now includes per-run, spend, type, and
+					duplicate holds and corrects the All sessions and New tokens cards.
+					The Mac app shows when it last refreshed and updates immediately when
+					you switch dashboard or summary periods.
+				</p>
+
+				<h2 id="upgrade">Upgrade</h2>
+				<p>
+					Choose the command for your installation method. The CLI requires
+					Node.js 22 or later.
+				</p>
+				<pre><code>npm install -g limitcast@0.26.5</code></pre>
+				<pre><code>brew upgrade limitcast</code></pre>
+				<p>
+					Run <code>limitcast whatsnew</code> to see the changes since your
+					previous version, then <code>limitcast doctor</code> to check your
+					setup. If you use the Mac app, run <code>limitcast app</code> to
+					rebuild it with the upgraded CLI.
+				</p>
+
+				<div class="cta">
+					<p>
+						<a
+							href="https://github.com/SamStull9007/limitcast/releases/tag/v0.26.5"
+							>Full release notes</a
+						>
+						·
+						<a href="https://www.npmjs.com/package/limitcast/v/0.26.5"
+							>npm package</a
+						>
+						· <a href="/guide/">Limitcast guide</a>
+					</p>
+				</div>
+			</article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
