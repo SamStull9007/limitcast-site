@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast 0.26.10 finishes the audit: 16 more fixes</title>
+		<meta
+			name="description"
+			content="Limitcast 0.26.10 stops counting resumed chats twice, keeps a raised spend cap working, and stops reinstall from breaking your status line."
+		>
+		<link rel="canonical" href="https://limitcast.dev/blog/limitcast-0-26-10/">
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta
+			property="og:url"
+			content="https://limitcast.dev/blog/limitcast-0-26-10/"
+		>
+		<meta
+			property="og:title"
+			content="Limitcast 0.26.10 finishes the audit: 16 more fixes"
+		>
+		<meta
+			property="og:description"
+			content="Limitcast 0.26.10 stops counting resumed chats twice, keeps a raised spend cap working, and stops reinstall from breaking your status line."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2027-01-01">
+		<meta property="article:modified_time" content="2027-01-01">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast 0.26.10 finishes the audit: 16 more fixes",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/limitcast-0-26-10/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+			<article>
+				<h1>Limitcast 0.26.10 finishes the audit: 16 more fixes</h1>
+				<p class="byline">Sam Stull · 1 January 2027</p>
+				<p class="answer">
+					I audited Limitcast on 1 January. The most serious findings shipped in
+					0.26.7 and 0.26.8. This release fixes the other 16. Please upgrade.
+				</p>
+
+				<h2 id="counting">Counting</h2>
+				<p>
+					A resumed or forked chat copies earlier messages into a new file, and
+					Limitcast counted them again. Each is now counted once. On my last
+					seven days that was 23.5 million new tokens, not 24.4 million.
+				</p>
+				<p>
+					A Grok turn that used several models is now priced the same way
+					everywhere.
+				</p>
+
+				<h2 id="cap">The session spend cap</h2>
+				<p>
+					After you raised the cap, that session gave no new notice and no new
+					hold. It does now. A transcript too big to read in one piece, above
+					about 512 MB, no longer switches the cap off.
+				</p>
+
+				<h2 id="install">Install leaves your setup alone</h2>
+				<p>
+					Reinstalling could cut your own wrapper off the status line, or move
+					your Codex hook, which Codex trusts by its position. Both stay as they
+					are. A linked settings file, as used with a dotfiles folder, is now
+					edited through the link by install and uninstall.
+				</p>
+
+				<h2 id="sessions">Many sessions at once</h2>
+				<p>
+					Sessions checking at the same moment send one notification, not one
+					each. A lock left by a process whose id was reused clears itself after
+					five minutes. History files are written whole.
+				</p>
+
+				<h2 id="smaller">Smaller fixes</h2>
+				<p>
+					The plan command no longer crashes on a very long history and rejects a
+					bad --days value. The doctor command no longer crashes when Codex exits
+					early. The menu panel keeps your custom config folders. Windows now
+					removes the old Pi extension entry.
+				</p>
+				<p>
+					Sessions that never report a limit reading, such as headless runs, are
+					still left out of the calibration.
+				</p>
+
+				<h2 id="upgrade">Upgrade</h2>
+				<p>Use the command for your installation method:</p>
+				<pre><code>npm install -g limitcast@0.26.10</code></pre>
+				<pre><code>brew upgrade limitcast</code></pre>
+				<p>
+					Update your Limitcast plugin through its marketplace and restart the
+					host to load it in a new session.
+				</p>
+
+				<div class="cta">
+					<p>
+						<a
+							href="https://github.com/SamStull9007/limitcast/releases/tag/v0.26.10"
+							>Full release notes</a
+						>
+						·
+						<a href="https://www.npmjs.com/package/limitcast/v/0.26.10"
+							>npm package</a
+						>
+						· <a href="/guide/">Limitcast guide</a>
+					</p>
+				</div>
+			</article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
