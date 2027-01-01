@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Limitcast 0.26.9 keeps one Claude account as one account</title>
+		<meta
+			name="description"
+			content="Limitcast 0.26.9 fixes a bug that split one Claude account into several, so forecasts, subagent budgets and calibration saw only part of your work."
+		>
+		<link rel="canonical" href="https://limitcast.dev/blog/limitcast-0-26-9/">
+		<link rel="icon" type="image/png" href="/icon.png">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<meta property="og:type" content="article">
+		<meta
+			property="og:url"
+			content="https://limitcast.dev/blog/limitcast-0-26-9/"
+		>
+		<meta
+			property="og:title"
+			content="Limitcast 0.26.9 keeps one Claude account as one account"
+		>
+		<meta
+			property="og:description"
+			content="Limitcast 0.26.9 fixes a bug that split one Claude account into several, so forecasts, subagent budgets and calibration saw only part of your work."
+		>
+		<meta property="og:image" content="https://limitcast.dev/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="article:published_time" content="2027-01-01">
+		<meta property="article:modified_time" content="2027-01-01">
+		<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Limitcast 0.26.9 keeps one Claude account as one account",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": { "@type": "Person", "name": "Sam Stull", "url": "https://limitcast.dev/sam-stull/" },
+      "publisher": { "@type": "Organization", "name": "limitcast", "url": "https://limitcast.dev/" },
+      "image": "https://limitcast.dev/og.png",
+      "mainEntityOfPage": "https://limitcast.dev/blog/limitcast-0-26-9/"
+    }
+    </script>
+		<script
+			data-goatcounter="https://limitcast.goatcounter.com/count"
+			async
+			src="https://gc.zgo.at/count.v4.js"
+			integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+			crossorigin="anonymous"
+		></script>
+		<link rel="stylesheet" href="/site.css">
+		<link rel="stylesheet" href="/reading.css">
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="wordmark" href="/" aria-label="Limitcast home"
+					><span aria-hidden="true">&gt;_</span>
+					limitcast<span class="domain">.dev</span></a
+				>
+				<nav aria-label="Main navigation">
+					<a href="/#how">Features</a>
+					<a href="/guide/">Guide</a>
+					<a href="/blog/" aria-current="true">Blog</a>
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+				</nav>
+				<a
+					class="btn primary nav-install"
+					href="/#install"
+					data-goatcounter-click="install-intent"
+					>Install</a
+				>
+			</div>
+		</header>
+		<main id="content" class="wrap reading article-page">
+			<article>
+				<h1>Limitcast 0.26.9 keeps one Claude account as one account</h1>
+				<p class="byline">Sam Stull · 1 January 2027</p>
+				<p class="answer">
+					Limitcast could treat one Claude account as several. Forecasts,
+					subagent budgets and the percent-per-token calibration then saw only
+					some of your sessions. Please upgrade.
+				</p>
+
+				<h2 id="bug">What was wrong</h2>
+				<p>
+					Claude Code reports your limit to each session separately, and sessions
+					running side by side can be a few points apart. Limitcast read a
+					reading more than half a point behind another session's as a second
+					account.
+				</p>
+				<p>
+					On my machine, two months of readings from one account had been split
+					into 17 groups, several of them covering the same days.
+				</p>
+
+				<h2 id="fix">What changed</h2>
+				<p>
+					Sessions now count as one account when their weekly limit resets on the
+					same weekday and hour, and a reading may be up to 10 points behind. A
+					late, lower reading no longer lowers the percentage shown, and a rise
+					is counted once in the calibration.
+				</p>
+				<p>
+					One case can now go the other way: two accounts with the same weekly
+					and 5-hour reset times, within 10 points of each other, would be
+					treated as one.
+				</p>
+
+				<h2 id="after">After you upgrade</h2>
+				<p>
+					The calibration is made again at the next daily rollup. A subagent
+					budget now counts all your parallel sessions, so it may stop sooner.
+				</p>
+				<p>
+					Sessions that never report a reading, such as headless runs, are still
+					left out of the calibration.
+				</p>
+
+				<h2 id="upgrade">Upgrade</h2>
+				<p>Use the command for your installation method:</p>
+				<pre><code>npm install -g limitcast@0.26.9</code></pre>
+				<pre><code>brew upgrade limitcast</code></pre>
+				<p>
+					Update your Limitcast plugin through its marketplace and restart the
+					host to load it in a new session.
+				</p>
+
+				<div class="cta">
+					<p>
+						<a
+							href="https://github.com/SamStull9007/limitcast/releases/tag/v0.26.9"
+							>Full release notes</a
+						>
+						·
+						<a href="https://www.npmjs.com/package/limitcast/v/0.26.9"
+							>npm package</a
+						>
+						· <a href="/guide/">Limitcast guide</a>
+					</p>
+				</div>
+			</article>
+		</main>
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<p>
+					Created by <a href="/sam-stull/">Sam Stull</a>. Source on
+					<a href="https://github.com/SamStull9007/limitcast">GitHub</a>
+					(MIT License) ·
+					<a href="https://www.npmjs.com/package/limitcast">npm</a>
+					·
+					<a href="https://github.com/SamStull9007/homebrew-limitcast"
+						>Homebrew tap</a
+					>
+					·
+					<a href="/guide/">Feature guide</a>
+					· <a href="/compare/codeburn/">vs CodeBurn</a> ·
+					<a href="/blog/">Blog</a>
+					·
+					<a href="mailto:support@limitcast.dev">Support</a>
+				</p>
+				limitcast is an independent tool and is not affiliated with Anthropic or
+				OpenAI. This site counts visits with GoatCounter: no cookies, no
+				personal data.
+			</div>
+		</footer>
+	</body>
+</html>
